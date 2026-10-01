@@ -12,6 +12,7 @@ New here? Start with **[[Installation]]**.
 | 💾 **[[Backups and restore]]** | Scheduled backups, backing up the volume, restoring |
 | 📥 **[[Import from Yamtrack]]** | Taking over an existing library |
 | 🔑 **[[Reset your password]]** | When you forgot your password or username |
+| 💻 **[[Development]]** | Running hdtracker from source |
 
 ## More
 
