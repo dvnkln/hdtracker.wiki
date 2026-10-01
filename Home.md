@@ -1,1 +1,20 @@
-Welcome to the hdtracker wiki!
+Welcome to the **hdtracker** documentation – a self-hosted tracker for movies, series, anime and games.
+
+New here? Start with **[[Installation]]**.
+
+## Guides
+
+| | |
+| --- | --- |
+| 🐳 **[[Installation]]** | Docker Compose, the `.env` file and where to get the API keys |
+| 🔐 **[[HTTPS and installing as an app]]** | Reverse proxy, the `ORIGIN` setting, adding hdtracker to your home screen |
+| ⬆️ **[[Updating]]** | Getting a new version |
+| 💾 **[[Backups and restore]]** | Scheduled backups, backing up the volume, restoring |
+| 📥 **[[Import from Yamtrack]]** | Taking over an existing library |
+| 🔑 **[[Reset your password]]** | When you forgot your password or username |
+
+## More
+
+- [What's new](https://github.com/dvnkln/hdtracker/releases) – release notes of every version
+- [Report a bug or suggest an idea](https://github.com/dvnkln/hdtracker/issues)
+- [Source code and README](https://github.com/dvnkln/hdtracker)
