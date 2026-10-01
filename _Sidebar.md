@@ -10,6 +10,7 @@
 
 - [[Backups and restore]]
 - [[Import from Yamtrack]]
+- [[Privacy and security]]
 
 **Help**
 

@@ -1,6 +1,8 @@
 ## HTTPS
 
-hdtracker itself speaks plain HTTP and currently expects a **reverse proxy** in front of it for HTTPS – for example [Nginx Proxy Manager](https://nginxproxymanager.com), [Caddy](https://caddyserver.com) or [Traefik](https://traefik.io).
+HTTPS is recommended in general – also when you only use hdtracker at home. Without it, your password and login travel unencrypted through your network (see [[Privacy and security]]), and browsers do not install hdtracker as an app.
+
+hdtracker itself speaks plain HTTP and expects a **reverse proxy** in front of it for HTTPS – for example [Nginx Proxy Manager](https://nginxproxymanager.com), [Caddy](https://caddyserver.com) or [Traefik](https://traefik.io).
 
 1. Point the proxy at the container (`http://<server>:3000`).
 2. Put the HTTPS address into `ORIGIN` in your `.env`, e.g. `ORIGIN=https://tracker.example.com`.
