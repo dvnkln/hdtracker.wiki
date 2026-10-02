@@ -1,5 +1,7 @@
 All data is in one SQLite database inside the volume (`/data/hdtracker.db`).
 
+The folder `/data/images` only holds copies of posters and other images. It does not need to be backed up – missing images are simply loaded again.
+
 ## Scheduled backups in the app
 
 Under **Settings → Maintenance** hdtracker can back up its database on a schedule (off by default). You choose how often and how many copies to keep. The copies are stored in `/data/backups` inside the volume and can also be downloaded or deleted on that page. _Run now_ creates a backup immediately.

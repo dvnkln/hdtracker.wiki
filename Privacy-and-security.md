@@ -4,7 +4,7 @@ What hdtracker sends where, what stays on your server, and how your data is stor
 
 - Your library, your progress and your account live in one database file on **your** server. hdtracker has no cloud, no accounts at a third party, no statistics and no tracking.
 - To show titles, posters and release dates, hdtracker asks public databases (TMDB, IGDB, AniList, Wikidata). They learn **which titles** are looked up – never who you are in hdtracker, what status you gave a title or what you have watched.
-- Your browser loads poster images directly from the image servers of these databases.
+- Your browser only ever talks to your own hdtracker. Posters and other images are fetched by the server and passed on.
 - Nothing else is contacted: no update check, no fonts or scripts from other servers.
 
 ## Who the server talks to
@@ -18,6 +18,7 @@ These are all outgoing connections of the hdtracker server. Each one uses HTTPS.
 | `api.igdb.com` | Games: search, details, release dates | Search text or the ID of a title, your IGDB client ID and a sign-in token |
 | `graphql.anilist.co` | Anime: search, details, episodes, release dates | Search text or the ID of a title (no key, no account) |
 | `www.wikidata.org` | Direct links to a title on Netflix, Disney+, Prime Video and Apple TV (detail page of movies and series) | The Wikidata ID of the title |
+| `image.tmdb.org`, `images.igdb.com`, `s4.anilist.co` | Posters, episode images, backdrops and logos of streaming services | Which image is requested – nothing else, no key |
 
 When this happens:
 
@@ -30,19 +31,15 @@ The API keys in your `.env` file are your own. They are only sent to the service
 
 ## What your browser loads
 
-Posters, episode images and logos of streaming services are loaded by your browser directly from:
+Nothing from other servers. Pages, scripts, styles, fonts, icons **and all images** come from your own hdtracker.
 
-- `image.tmdb.org` (movies, series, streaming logos)
-- `images.igdb.com` (games)
-- `s4.anilist.co` (anime)
+Posters and other images are fetched by the server from the image servers listed above the first time they are needed, stored in `/data/images` and passed on to your browser. The image servers therefore only see your server, never the devices you use hdtracker on.
 
-These servers see your IP address and which image is requested, like any website you visit. hdtracker tells the browser not to say which page the request came from (no referrer), so the address of your hdtracker stays private.
+How long a copy is kept follows the rules of the data sources (TMDB allows six months at most): a copy is loaded again after about five months, and never used beyond that limit. Posters of the titles in your library are kept ready by the nightly refresh; a new poster is picked up the same night. Other images (search results, similar titles, episode images) are deleted when nobody needed them for 30 days and simply loaded again the next time. The task _Clean up images_ (Settings → Maintenance) does this; it cannot be switched off.
 
-Right after an [import from Yamtrack](Import-from-Yamtrack), posters are loaded for a short while from the image address in the export file, until hdtracker has fetched its own data.
+hdtracker also tells the browser to refuse images from anywhere else, so this cannot change by accident.
 
-Links to other websites (TMDB, JustWatch, a streaming service, GitHub) are only opened when you click them, and also without a referrer.
-
-Everything else – scripts, styles, fonts, icons – comes from your own server.
+Links to other websites (TMDB, JustWatch, a streaming service, GitHub) are only opened when you click them, and without telling the other site where you came from.
 
 ## What never leaves your server
 
@@ -56,7 +53,7 @@ Everything else – scripts, styles, fonts, icons – comes from your own server
 
 To be clear about the limits: the databases see your server's IP address and what it asks for.
 
-- They see your **search texts** and the **titles you open**.
+- They see your **search texts** and the **titles you open** (including which images are loaded for them).
 - Because of the nightly refresh, they could work out **which titles are in your library** – but not your status, your progress or your account.
 - TMDB and IGDB can link these requests to the API key you registered with them. AniList and Wikidata are used without a key.
 
@@ -64,6 +61,7 @@ If that matters to you, you can switch off the nightly refresh; release dates on
 
 ## How your data is stored
 
+- **Images:** copies of posters and other images in `/data/images`. They contain nothing personal and can be deleted at any time.
 - **Database:** one SQLite file, `/data/hdtracker.db`, inside the Docker volume. It is not encrypted – anyone with access to the server or the volume can read your library. The same goes for [backups](Backups-and-restore) in `/data/backups` and for backup files you download.
 - **Password:** stored only as a salted hash (scrypt), never in plain text. If you forget it, it cannot be read out, only [reset](Reset-your-password).
 - **Staying logged in:** a cookie with a random token, valid for 30 days and renewed while you use the app. The cookie cannot be read by scripts. The database only keeps a fingerprint of the token, so a stolen database or backup does not let anyone log in as you. _Log out other devices_ (Settings → Account) ends all other logins.
@@ -82,15 +80,15 @@ How to connect hdtracker to a proxy: [HTTPS and installing as an app](HTTPS-and-
 
 ## Firewall / allow list
 
-If you restrict outgoing connections, these are the addresses hdtracker needs (all on port 443):
+If you restrict outgoing connections, these are the addresses hdtracker needs (all on port 443). This applies from version 0.4.0; up to 0.3.0 the browser loaded images from the three image servers itself:
 
 | From | To |
 | --- | --- |
-| Server | `api.themoviedb.org`, `id.twitch.tv`, `api.igdb.com`, `graphql.anilist.co`, `www.wikidata.org` |
-| Your browser | `image.tmdb.org`, `images.igdb.com`, `s4.anilist.co` |
+| Server | `api.themoviedb.org`, `id.twitch.tv`, `api.igdb.com`, `graphql.anilist.co`, `www.wikidata.org`, `image.tmdb.org`, `images.igdb.com`, `s4.anilist.co` |
+| Your browser | only your hdtracker |
 
 Without them, your library, statuses and watched episodes keep working. Search, detail pages and the refresh of release dates stop working for the blocked service; blocked image servers only mean missing posters.
 
 ## Check it yourself
 
-hdtracker is open source. All requests to other servers are made in [`src/lib/server/providers`](https://github.com/dvnkln/hdtracker/tree/main/src/lib/server/providers); in your browser, the network tab of the developer tools shows what is loaded from where.
+hdtracker is open source. All requests to other servers are made in [`src/lib/server/providers`](https://github.com/dvnkln/hdtracker/tree/main/src/lib/server/providers); the images are fetched in [`src/lib/server/images.ts`](https://github.com/dvnkln/hdtracker/blob/main/src/lib/server/images.ts). In your browser, the network tab of the developer tools shows what is loaded from where.
