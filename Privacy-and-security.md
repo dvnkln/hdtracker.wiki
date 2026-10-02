@@ -17,7 +17,7 @@ These are all outgoing connections of the hdtracker server. Each one uses HTTPS.
 | `id.twitch.tv` | Signing in to IGDB (IGDB belongs to Twitch) | Your IGDB client ID and secret |
 | `api.igdb.com` | Games: search, details, release dates | Search text or the ID of a title, your IGDB client ID and a sign-in token |
 | `graphql.anilist.co` | Anime: search, details, episodes, release dates | Search text or the ID of a title (no key, no account) |
-| `www.wikidata.org` | Direct links to a title on Netflix, Disney+, Prime Video and Apple TV (detail page of movies and series) | The Wikidata ID of the title |
+| `www.wikidata.org` | Direct links to a title on Netflix, Disney+, Prime Video and Apple TV (detail page of movies and series). Asked at most once a month per title, and only for titles with streaming offers | The Wikidata ID of the title |
 | `image.tmdb.org`, `images.igdb.com`, `s4.anilist.co` | Posters, episode images, backdrops and logos of streaming services | Which image is requested – nothing else, no key |
 
 When this happens:
@@ -25,8 +25,10 @@ When this happens:
 - **When you search** – your search text goes to the database of that area.
 - **When you open the page of a title that is not in your library** – the ID of that title. Pages of titles in your library come from your own server.
 - **After an import** – the IDs of the imported titles, to load posters, descriptions and dates.
-- **Every night** (task _Refresh metadata_, Settings → Maintenance) – the IDs of the titles in your library, to keep their details, release dates and images up to date and ready, so their pages open without waiting. Dropped titles and hidden areas are skipped; you can change the schedule or switch the task off.
+- **Every night** (task _Refresh metadata_, Settings → Maintenance) – the IDs of the titles in your library, to keep their details, release dates and images up to date and ready, so their pages open without waiting. Not every title is asked for every night: watched movies and anime and completed games once a week, dropped titles once a month, everything else nightly. Hidden areas are skipped; you can change the schedule or switch the task off.
 - **Right after you add or import a title** – the same for that title.
+
+hdtracker asks sparingly: one request per title and service, one after the other with a short pause, and it waits when a service asks to slow down.
 
 The API keys in your `.env` file are your own. They are only sent to the service they belong to.
 
