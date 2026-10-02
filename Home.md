@@ -11,6 +11,7 @@ New here? Start with **[[Installation]]**.
 | ⬆️ **[[Updating]]** | Getting a new version |
 | 💾 **[[Backups and restore]]** | Scheduled backups, backing up the volume, restoring |
 | 📥 **[[Import from Yamtrack]]** | Taking over an existing library |
+| 📤 **[[Export]]** | Your library as a file, compatible with Yamtrack |
 | 🛡️ **[[Privacy and security]]** | What hdtracker sends where and how your data is stored |
 | 🔑 **[[Reset your password]]** | When you forgot your password or username |
 | 💻 **[[Development]]** | Running hdtracker from source |

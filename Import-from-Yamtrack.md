@@ -1,5 +1,7 @@
 Coming from [Yamtrack](https://github.com/FuzzyGrim/Yamtrack)? Export your library there as CSV and upload it under **Settings → Data**.
 
+The other direction works as well: see [[Export]].
+
 ## What is taken over
 
 - Movies, series, anime and games with their status and dates.
