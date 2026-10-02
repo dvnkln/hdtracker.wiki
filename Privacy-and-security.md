@@ -70,7 +70,7 @@ If that matters to you, you can switch off the nightly refresh; release dates on
 - **Staying logged in:** a cookie with a random token, valid for 30 days and renewed while you use the app. The cookie cannot be read by scripts. The database only keeps a fingerprint of the token, so a stolen database or backup does not let anyone log in as you. _Log out other devices_ (Settings → Account) ends all other logins.
 - **Login protection:** after 5 wrong passwords, logins from that address are blocked for a minute.
 - **Forms** are only accepted from the address(es) you set as `ORIGIN`, so another website cannot change your library behind your back.
-- **In your browser:** besides the login cookie, hdtracker only remembers which area you searched in last. When installed as an app, it keeps a copy of the app's own files (not your data) to start faster.
+- **In your browser:** besides the login cookie, hdtracker keeps a second cookie with the name of the theme last used on this device (so the login page can show it), and remembers which area you searched in last. When installed as an app, it keeps a copy of the app's own files (not your data) to start faster.
 - **Secrets:** `SECRET` and your API keys are in the `.env` file on your server. Keep that file private.
 
 **Use HTTPS – also inside your home network.** Over plain `http://`, your password and login cookie travel unencrypted, and anyone on the same network (other devices, guests, a compromised gadget) could read them. hdtracker itself speaks plain HTTP, so put a reverse proxy in front of it. Common self-hosted ones:
