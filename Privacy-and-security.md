@@ -23,9 +23,10 @@ These are all outgoing connections of the hdtracker server. Each one uses HTTPS.
 When this happens:
 
 - **When you search** – your search text goes to the database of that area.
-- **When you open a detail or episode page, or add a title** – the ID of that title.
+- **When you open the page of a title that is not in your library** – the ID of that title. Pages of titles in your library come from your own server.
 - **After an import** – the IDs of the imported titles, to load posters, descriptions and dates.
-- **Every night** (task _Refresh metadata_, Settings → Maintenance) – the IDs of the titles in your library, to keep release dates up to date. Dropped titles and hidden areas are skipped; you can change the schedule or switch the task off.
+- **Every night** (task _Refresh metadata_, Settings → Maintenance) – the IDs of the titles in your library, to keep their details, release dates and images up to date and ready, so their pages open without waiting. Dropped titles and hidden areas are skipped; you can change the schedule or switch the task off.
+- **Right after you add or import a title** – the same for that title.
 
 The API keys in your `.env` file are your own. They are only sent to the service they belong to.
 
