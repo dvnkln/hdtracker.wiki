@@ -13,11 +13,11 @@ These are all outgoing connections of the hdtracker server. Each one uses HTTPS.
 
 | Address | Used for | What is sent |
 | --- | --- | --- |
-| `api.themoviedb.org` | Movies and series: search, details, episodes, release dates, where to watch. Anime: episode titles and descriptions (see below) | Search text or the ID of a title, your content language, your TMDB token |
+| `api.themoviedb.org` | Movies and series: search, details, episodes, release dates, where to watch. Anime: episode titles and where to watch (see below) | Search text or the ID of a title, your content language, your TMDB token |
 | `id.twitch.tv` | Signing in to IGDB (IGDB belongs to Twitch) | Your IGDB client ID and secret |
 | `api.igdb.com` | Games: search, details, release dates | Search text or the ID of a title, your IGDB client ID and a sign-in token |
 | `graphql.anilist.co` | Anime: search, details, episodes, release dates | Search text or the ID of a title (no key, no account) |
-| `www.wikidata.org` | Direct links to a title on Netflix, Disney+, Prime Video and Apple TV (detail page of movies and series). Asked at most once a month per title, and only for titles with streaming offers | The Wikidata ID of the title |
+| `www.wikidata.org` | Direct links to a title on Netflix, Disney+, Prime Video and Apple TV (detail page of movies, series and anime). Asked at most once a month per title, and only for titles with streaming offers | The Wikidata ID of the title |
 | `github.com`, `release-assets.githubusercontent.com` | The list that says which TMDB season belongs to an anime ([anibridge-mappings](https://github.com/anibridge/anibridge-mappings), a community project, MIT licence). The whole list is downloaded at most once a week | Nothing about you or your library – it is a plain file download, the same for everyone |
 | `image.tmdb.org`, `images.igdb.com`, `s4.anilist.co` | Posters, episode images, backdrops and logos of streaming services | Which image is requested – nothing else, no key |
 
@@ -60,7 +60,7 @@ To be clear about the limits: the databases see your server's IP address and wha
 - They see your **search texts** and the **titles you open** (including which images are loaded for them).
 - Because of the nightly refresh, they could work out **which titles are in your library** – but not your status, your progress or your account.
 - TMDB and IGDB can link these requests to the API key you registered with them. AniList and Wikidata are used without a key.
-- **Anime and TMDB:** AniList has no episode titles, so hdtracker asks TMDB for the show an anime belongs to. TMDB therefore also sees which anime you look at or have in your library. If you do not want that, switch off _Episode titles for anime_ under Settings → Server: hdtracker then neither downloads the list from GitHub nor asks TMDB about anime.
+- **Anime and TMDB:** AniList has no episode titles and no streaming offers per region, so hdtracker asks TMDB for the show an anime belongs to. TMDB therefore also sees which anime you look at or have in your library. If you do not want that, switch off _Episode titles for anime_ under Settings → Server: hdtracker then neither downloads the list from GitHub nor asks TMDB about anime.
 
 If that matters to you, you can switch off the nightly refresh; release dates on the dashboard are then only updated when you run the task yourself.
 

@@ -43,7 +43,7 @@ ORIGIN=http://192.168.1.50:3000
 | `TZ` | Your [time zone](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), e.g. `Europe/Berlin` |
 | `ORIGIN` | **Exactly** the address you open the app with (protocol + host + port, no trailing slash) – otherwise login fails. E.g. `http://192.168.1.50:3000`, or `https://tracker.example.com` behind a reverse proxy. Several addresses: comma-separated |
 
-Anime (AniList) needs no key. Without TMDB or IGDB keys only those areas are unavailable – you can also hide areas you don't use under **Settings → General**.
+Anime (AniList) needs no key; only the episode titles of anime come from TMDB. Without TMDB or IGDB keys only those areas are unavailable – you can also hide areas you don't use under **Settings → General**.
 
 Prefer passing the values with `environment:` instead of `env_file`? That works too; the variable names are the same.
 
