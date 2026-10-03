@@ -17,7 +17,7 @@ These are all outgoing connections of the hdtracker server. Each one uses HTTPS.
 | `id.twitch.tv` | Signing in to IGDB (IGDB belongs to Twitch) | Your IGDB client ID and secret |
 | `api.igdb.com` | Games: search, details, release dates | Search text or the ID of a title, your IGDB client ID and a sign-in token |
 | `graphql.anilist.co` | Anime: search, details, episodes, release dates | Search text or the ID of a title (no key, no account) |
-| `www.wikidata.org` | Direct links to a title on Netflix, Disney+, Prime Video and Apple TV (detail page of movies, series and anime). Asked at most once a month per title, and only for titles with streaming offers | The Wikidata ID of the title |
+| `www.wikidata.org`, `query.wikidata.org` | Direct links to a title on Netflix, Disney+, Prime Video and Apple TV (detail page of movies, series and anime). Asked at most once a month per title, and only for titles with streaming offers | The Wikidata ID of the title (in the background: the IDs of up to 100 titles in one request) |
 | `github.com`, `release-assets.githubusercontent.com` | The list that says which TMDB season belongs to an anime ([anibridge-mappings](https://github.com/anibridge/anibridge-mappings), a community project, MIT licence). The whole list is downloaded at most once a week | Nothing about you or your library – it is a plain file download, the same for everyone |
 | `image.tmdb.org`, `images.igdb.com`, `s4.anilist.co` | Posters, episode images, backdrops and logos of streaming services | Which image is requested – nothing else, no key |
 
@@ -90,7 +90,7 @@ If you restrict outgoing connections, these are the addresses hdtracker needs (a
 
 | From | To |
 | --- | --- |
-| Server | `api.themoviedb.org`, `id.twitch.tv`, `api.igdb.com`, `graphql.anilist.co`, `www.wikidata.org`, `image.tmdb.org`, `images.igdb.com`, `s4.anilist.co`; from version 0.6.0 also `github.com` and `release-assets.githubusercontent.com` (only for episode titles of anime – without them everything else keeps working) |
+| Server | `api.themoviedb.org`, `id.twitch.tv`, `api.igdb.com`, `graphql.anilist.co`, `www.wikidata.org`, `image.tmdb.org`, `images.igdb.com`, `s4.anilist.co`; from version 0.6.0 also `query.wikidata.org` (without it, direct links are looked up one by one at `www.wikidata.org`) and `github.com` and `release-assets.githubusercontent.com` (only for episode titles of anime – without them everything else keeps working) |
 | Your browser | only your hdtracker |
 
 Without them, your library, statuses and watched episodes keep working. Search, detail pages and the refresh of release dates stop working for the blocked service; blocked image servers only mean missing posters.
