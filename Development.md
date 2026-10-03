@@ -29,6 +29,7 @@ Open <http://localhost:5173>. Changes to the code show up right away. The databa
 | --- | --- |
 | `npm run dev` | Development server with live reload |
 | `npm run check` | Type check |
+| `npm test` | Automatic tests (each test file gets its own empty database; no request leaves your machine) |
 | `npm run format` | Format the code with Prettier (`npm run lint` only checks) |
 | `npm run build` then `node --env-file=.env start.js` | Build and run the production version (port 3000; needs `ORIGIN=http://localhost:3000` in `.env`) |
 | `npm run db:generate` | Create a new database migration after changing the schema |
