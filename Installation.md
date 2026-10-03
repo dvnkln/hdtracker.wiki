@@ -57,6 +57,12 @@ Open the `ORIGIN` address. On the first start you create your account.
 
 Everything else (interface language, content language, region, …) is set inside the app under **Settings**.
 
+## 4. Behind a reverse proxy?
+
+If you reach hdtracker through a reverse proxy (Nginx Proxy Manager, Caddy, Traefik, …), confirm the proxy once: open **Settings → Server → Connection** through the proxy and follow what it shows – one click, or a key with one line for your proxy. Without it everything works, but after several wrong passwords all visitors are blocked together instead of only the one who typed them.
+
+**Settings → Server** also has an overview that tells you whether anything else needs attention. Details: [[HTTPS and installing as an app]].
+
 ## Trouble?
 
 - **Login or any form fails with “Cross-site POST form submissions are forbidden” (403):** `ORIGIN` does not match the address in your browser exactly. See [[HTTPS and installing as an app]].
