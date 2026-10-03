@@ -40,7 +40,7 @@ Posters and other images are fetched by the server from the image servers listed
 
 How long a copy is kept follows the rules of the data sources (TMDB allows six months at most): a copy is loaded again after about five months, and never used beyond that limit. Posters of the titles in your library are kept ready by the nightly refresh; a new poster is picked up the same night. Other images (search results, similar titles, episode images) are deleted when nobody needed them for 30 days and simply loaded again the next time. The task _Clean up images_ (Settings → Maintenance) does this; it cannot be switched off.
 
-hdtracker also tells the browser to refuse images from anywhere else, so this cannot change by accident.
+hdtracker also tells the browser to refuse anything from elsewhere – images, scripts, fonts, connections – so this cannot change by accident (up to version 0.5.0 this covered images only). Other websites cannot embed hdtracker in a frame either.
 
 Links to other websites (TMDB, JustWatch, a streaming service, GitHub) are only opened when you click them, and without telling the other site where you came from.
 
