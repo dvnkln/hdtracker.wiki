@@ -1,8 +1,23 @@
 hdtracker runs as a single Docker container. All data lives in one volume.
 
-## 1. docker-compose.yml
+## 1. Folder and files
 
-Create a folder with this `docker-compose.yml`:
+The quick way – create a folder and download the two files into it:
+
+```bash
+mkdir hdtracker && cd hdtracker
+curl -fsSLO https://raw.githubusercontent.com/dvnkln/hdtracker/main/docker-compose.yml
+curl -fsSL -o .env https://raw.githubusercontent.com/dvnkln/hdtracker/main/.env.example
+```
+
+No `curl` on your system? `wget` does the same:
+
+```bash
+wget https://raw.githubusercontent.com/dvnkln/hdtracker/main/docker-compose.yml
+wget -O .env https://raw.githubusercontent.com/dvnkln/hdtracker/main/.env.example
+```
+
+Or create the folder by hand with this `docker-compose.yml`:
 
 ```yaml
 services:
@@ -24,7 +39,7 @@ volumes:
 
 ## 2. .env
 
-Next to it, create a `.env` file (template: [`.env.example`](https://github.com/dvnkln/hdtracker/blob/main/.env.example)):
+Fill in the `.env` file you downloaded – or create it next to the `docker-compose.yml` (template: [`.env.example`](https://github.com/dvnkln/hdtracker/blob/main/.env.example)):
 
 ```env
 SECRET=
