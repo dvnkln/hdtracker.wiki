@@ -5,6 +5,7 @@
 - [[Installation]]
 - [[HTTPS and installing as an app]]
 - [[Updating]]
+- [[Notifications]]
 
 **Your data**
 

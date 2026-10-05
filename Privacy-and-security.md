@@ -39,10 +39,18 @@ Off by default. If you switch them on (Settings → Notifications), hdtracker te
 
 - Your browser registers with the push service of its maker and gives hdtracker an address there: Google for Chrome and most Android browsers (`fcm.googleapis.com`), Mozilla for Firefox (`updates.push.services.mozilla.com`), Apple for Safari and installed apps on iPhone and iPad (`web.push.apple.com`), Microsoft for Edge on Windows (`*.notify.windows.com`). hdtracker only accepts addresses at these services.
 - To notify you, your server sends the message to that address. The message is **encrypted for your device**: the push service passes it on but cannot read it. What it does see: that your server sent something to that device, when, and how large it was.
-- The large picture of a notification (the poster of the title in front of its backdrop, or several posters side by side) is loaded by your device from **your** hdtracker, not from the push service. Because a notification appears without the app being open, such a picture has an address with a signature that opens exactly this one picture without a login; addresses of combined pictures stop working after a week.
+- The large picture of a notification (the poster of the title, or several posters side by side) is loaded by your device from **your** hdtracker, not from the push service. Because a notification appears without the app being open, such a picture has an address with a signature that opens exactly this one picture without a login; addresses of combined pictures stop working after a week.
 - Your devices are stored in the database with their address and keys. Removing a device there, or switching notifications off in the browser, ends it; a device the push service no longer knows is removed automatically.
 
 If you do not switch notifications on, none of these services is ever contacted.
+
+Besides your own devices, notifications can go to two further kinds of targets you set up yourself ([[Notifications]]):
+
+- **Pushover** (`api.pushover.net`): unlike the push messages above, these are **not** hidden from the service – Pushover receives title, text, the link to your hdtracker and the picture in readable form, together with your Pushover application token and user key. Both keys are stored in the database and never shown again in the app.
+- **ntfy** (`ntfy.sh` or the server you entered): receives title, text, the link to your hdtracker and the picture in readable form. On ntfy.sh a topic is open to anyone who knows its name, and the picture is kept there for 3 hours. The icon is not sent: the ntfy app on your phone loads it from the address in the message (your hdtracker, or the address you entered). An optional access token is stored in the database and never shown again.
+- **Webhook:** hdtracker sends the content you wrote to the address you entered – nowhere else. What that service learns is up to what you put into the content. An optional header (for a key) is stored in the database and never shown again.
+
+Messages contain an address that points back to your hdtracker (to open the title) and, for pictures, a signed address as described above. Without any such target, neither service is contacted.
 
 ## What your browser loads
 
@@ -101,7 +109,7 @@ If you restrict outgoing connections, these are the addresses hdtracker needs (a
 
 | From | To |
 | --- | --- |
-| Server | `api.themoviedb.org`, `id.twitch.tv`, `api.igdb.com`, `graphql.anilist.co`, `www.wikidata.org`, `image.tmdb.org`, `images.igdb.com`, `s4.anilist.co`; with push notifications switched on (from version 0.7.0) the push services of your browsers: `fcm.googleapis.com`, `updates.push.services.mozilla.com`, `web.push.apple.com`, `*.notify.windows.com`; from version 0.6.0 also `query.wikidata.org` (without it, direct links are looked up one by one at `www.wikidata.org`) and `github.com` and `release-assets.githubusercontent.com` (only for episode titles of anime – without them everything else keeps working) |
+| Server | `api.themoviedb.org`, `id.twitch.tv`, `api.igdb.com`, `graphql.anilist.co`, `www.wikidata.org`, `image.tmdb.org`, `images.igdb.com`, `s4.anilist.co`; with push notifications switched on (from version 0.7.0) the push services of your browsers: `fcm.googleapis.com`, `updates.push.services.mozilla.com`, `web.push.apple.com`, `*.notify.windows.com`; `api.pushover.net` if you add a Pushover target, `ntfy.sh` (or your own server) if you add an ntfy target, and the addresses of your own webhooks; from version 0.6.0 also `query.wikidata.org` (without it, direct links are looked up one by one at `www.wikidata.org`) and `github.com` and `release-assets.githubusercontent.com` (only for episode titles of anime – without them everything else keeps working) |
 | Your browser | only your hdtracker |
 
 Without them, your library, statuses and watched episodes keep working. Search, detail pages and the refresh of release dates stop working for the blocked service; blocked image servers only mean missing posters.
