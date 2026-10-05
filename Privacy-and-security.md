@@ -5,7 +5,7 @@ What hdtracker sends where, what stays on your server, and how your data is stor
 - Your library, your progress and your account live in one database file on **your** server. hdtracker has no cloud, no accounts at a third party, no statistics and no tracking.
 - To show titles, posters and release dates, hdtracker asks public databases (TMDB, IGDB, AniList, Wikidata). They learn **which titles** are looked up – never who you are in hdtracker, what status you gave a title or what you have watched.
 - Your browser only ever talks to your own hdtracker. Posters and other images are fetched by the server and passed on.
-- Nothing else is contacted: no update check, no fonts or scripts from other servers.
+- Nothing else is contacted: no update check, no fonts or scripts from other servers. The one exception you can switch on yourself: [push notifications](#push-notifications), which travel through the push service of your browser's maker.
 
 ## Who the server talks to
 
@@ -32,6 +32,17 @@ When this happens:
 hdtracker asks sparingly: one request per title and service, one after the other with a short pause, and it waits when a service asks to slow down.
 
 The API keys in your `.env` file are your own. They are only sent to the service they belong to.
+
+## Push notifications
+
+Off by default. If you switch them on (Settings → Notifications), hdtracker tells your devices when something from your library is released – without any extra app. This is how it works, and who sees what:
+
+- Your browser registers with the push service of its maker and gives hdtracker an address there: Google for Chrome and most Android browsers (`fcm.googleapis.com`), Mozilla for Firefox (`updates.push.services.mozilla.com`), Apple for Safari and installed apps on iPhone and iPad (`web.push.apple.com`), Microsoft for Edge on Windows (`*.notify.windows.com`). hdtracker only accepts addresses at these services.
+- To notify you, your server sends the message to that address. The message is **encrypted for your device**: the push service passes it on but cannot read it. What it does see: that your server sent something to that device, when, and how large it was.
+- The large picture of a notification (the poster of the title in front of its backdrop, or several posters side by side) is loaded by your device from **your** hdtracker, not from the push service. Because a notification appears without the app being open, such a picture has an address with a signature that opens exactly this one picture without a login; addresses of combined pictures stop working after a week.
+- Your devices are stored in the database with their address and keys. Removing a device there, or switching notifications off in the browser, ends it; a device the push service no longer knows is removed automatically.
+
+If you do not switch notifications on, none of these services is ever contacted.
 
 ## What your browser loads
 
@@ -90,7 +101,7 @@ If you restrict outgoing connections, these are the addresses hdtracker needs (a
 
 | From | To |
 | --- | --- |
-| Server | `api.themoviedb.org`, `id.twitch.tv`, `api.igdb.com`, `graphql.anilist.co`, `www.wikidata.org`, `image.tmdb.org`, `images.igdb.com`, `s4.anilist.co`; from version 0.6.0 also `query.wikidata.org` (without it, direct links are looked up one by one at `www.wikidata.org`) and `github.com` and `release-assets.githubusercontent.com` (only for episode titles of anime – without them everything else keeps working) |
+| Server | `api.themoviedb.org`, `id.twitch.tv`, `api.igdb.com`, `graphql.anilist.co`, `www.wikidata.org`, `image.tmdb.org`, `images.igdb.com`, `s4.anilist.co`; with push notifications switched on (from version 0.7.0) the push services of your browsers: `fcm.googleapis.com`, `updates.push.services.mozilla.com`, `web.push.apple.com`, `*.notify.windows.com`; from version 0.6.0 also `query.wikidata.org` (without it, direct links are looked up one by one at `www.wikidata.org`) and `github.com` and `release-assets.githubusercontent.com` (only for episode titles of anime – without them everything else keeps working) |
 | Your browser | only your hdtracker |
 
 Without them, your library, statuses and watched episodes keep working. Search, detail pages and the refresh of release dates stop working for the blocked service; blocked image servers only mean missing posters.

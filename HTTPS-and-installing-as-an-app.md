@@ -92,4 +92,14 @@ hdtracker can be added to your home screen and then opens full screen with its o
 - **iPhone, iPad (Safari):** _Share_ → _Add to Home Screen_
 - **Computer (Chrome, Edge):** install icon in the address bar
 
+### Push notifications
+
+Once hdtracker runs over HTTPS, it can notify you when a new episode airs or a planned title is released – see **Settings → Notifications** (from version 0.7.0). Switch it on on every device that should get messages, choose between one message per title and one summary a day, and try it with _Send test_.
+
+- **Android, computer:** works in the browser and in the installed app. Installed as an app, the messages are shown as coming from hdtracker instead of from the browser.
+- **iPhone, iPad:** only in the installed app (iOS 16.4 or newer): add hdtracker to the home screen first, open it from there and switch notifications on. iOS always shows the app icon, not the poster.
+- Only the day of a release is known, not the time: messages are sent from the hour you choose.
+
+What is sent where: [[Privacy and security]].
+
 Browsers only install web apps from **HTTPS** addresses. On plain `http://` Safari still adds hdtracker to the home screen; Chrome only creates a bookmark.
