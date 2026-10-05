@@ -51,7 +51,7 @@ Tried against real ntfy servers and ntfy.sh: message, picture, link and token ar
 
 ### Webhook
 
-Sends every message as an HTTP `POST` to an address of your choice, with content you write yourself. That reaches Gotify, Home Assistant and anything else that accepts such a request.
+Sends every message as an HTTP `POST` to an address of your choice, with content you write yourself. That reaches Gotify, Home Assistant, Apprise and anything else that accepts such a request.
 
 - **Address:** where to send it (`http://` or `https://`).
 - **Content:** what is sent. These placeholders are filled in:
@@ -71,7 +71,7 @@ Sends every message as an HTTP `POST` to an address of your choice, with content
 
 `{{url}}` and `{{image}}` use the first `https://` address of `ORIGIN` (otherwise the first address). The picture can be loaded without a login, through an address that opens only this one picture.
 
-A template, tried against the real service:
+Templates, tried against the real services:
 
 **Gotify** – address: `https://gotify.example.com/message`, header: `X-Gotify-Key: <application token>`, content:
 
@@ -82,6 +82,18 @@ A template, tried against the real service:
   "priority": 5
 }
 ```
+
+**Apprise** – for everything hdtracker has no target of its own for (Telegram, Discord, Matrix, e-mail, … – [the list](https://github.com/caronc/apprise/wiki)). hdtracker does not contain Apprise; you need the [Apprise API](https://github.com/caronc/apprise-api) running as a container of its own. Save your Apprise addresses there under a key (e.g. `hdtracker`), then – address: `http://apprise.example.com:8000/notify/hdtracker`, content:
+
+```json
+{
+  "title": "{{title}}",
+  "body": "{{message}}",
+  "attach": "{{image}}"
+}
+```
+
+`attach` makes Apprise fetch the picture from hdtracker and pass it on – for that the Apprise container has to reach hdtracker under the address in `ORIGIN`; leave the line out if it cannot. A message without a picture is sent just the same. If you would rather keep nothing in Apprise, use the address `…/notify` and add a line `"urls": "<your Apprise address>"` to the content.
 
 Other services work the same way: look up what their API expects and put the placeholders where title and text belong. Use _Test_ – it shows what the other side answered if it refuses.
 
