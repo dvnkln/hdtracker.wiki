@@ -74,7 +74,12 @@ Everything else (interface language, content language, region, …) is set insid
 
 ## 4. Behind a reverse proxy?
 
-If you reach hdtracker through a reverse proxy (Nginx Proxy Manager, Caddy, Traefik, …), confirm the proxy once: open **Settings → Server → Connection** through the proxy and follow what it shows – one click, or a key with one line for your proxy. Without it everything works, but after several wrong passwords all visitors are blocked together instead of only the one who typed them.
+If you reach hdtracker through a reverse proxy (Nginx Proxy Manager, Caddy, Traefik, …), confirm the proxy once:
+
+1. Open **Settings → Server → Connection** through the proxy.
+2. Follow what it shows – one click, or a key with one line for your proxy.
+
+Without it everything works, but after several wrong passwords all visitors are blocked together instead of only the one who typed them.
 
 **Settings → Server** also has an overview that tells you whether anything else needs attention. Details: [[HTTPS and installing as an app]].
 

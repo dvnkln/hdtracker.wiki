@@ -1,6 +1,8 @@
-hdtracker can tell you when something from your library comes out: a new episode or season, a cinema or home release, a game release – exactly what shows up under _Recently released_ on the dashboard that day. Available from version 0.7.0.
+hdtracker can tell you when something from your library comes out: a new episode or season, a cinema or home release, a game release – exactly what shows up under _Recently released_ on the dashboard that day.
 
-Everything is set under **Settings → Notifications**. Notifications are off until you switch them on.
+- Everything is set under **Settings → Notifications**.
+- Notifications are off until you switch them on.
+- Available from version 0.7.0.
 
 ## What and when
 
@@ -10,7 +12,20 @@ Everything is set under **Settings → Notifications**. Notifications are off un
 
 ## Targets
 
-_Targets_ is the list of where the messages go. Every target has a name and a switch – switched off, it keeps all its settings. Tap a target to change it, to send a **test** to exactly this target, or to remove it. You can have several targets of a kind.
+_Targets_ is the list of where the messages go.
+
+- Every target has a name and a switch. Switched off, it keeps all its settings.
+- Tap a target to change it, to send a **test** to exactly this target, or to remove it.
+- You can have several targets of a kind.
+
+| Target | Needs | Picture arrives away from home | Tapping opens |
+| --- | --- | --- | --- |
+| [This device](#this-device) | HTTPS | only if your phone can reach hdtracker | the title in hdtracker |
+| [Pushover](#pushover) | a Pushover account and its app | yes | the Pushover app |
+| [ntfy](#ntfy) | the ntfy app | yes | the title in hdtracker |
+| [Webhook](#webhook) | a service that accepts such requests | depends on the service | depends on the service |
+
+Who can read the messages differs a lot between the targets – see [Who sees what](#who-sees-what).
 
 ### This device
 
@@ -29,25 +44,51 @@ Through your [Pushover](https://pushover.net) account – useful for devices tha
 2. Create an application (_Create an Application/API Token_; name it e.g. “hdtracker”). Its **API token** is the _app token_ hdtracker asks for.
 3. In hdtracker: _Add a target → Pushover_, enter both and save. hdtracker checks them at Pushover right away.
 
-**Only to these devices** is optional. Left empty, the message goes to all devices of your Pushover account; otherwise enter one device name, or several separated by commas. After saving, the names of your devices at Pushover are listed below the field – tap one to add it, tap again to take it out. Careful with typing: a name Pushover does not know means _to all devices_ there.
+**Only to these devices** (optional)
 
-The message carries the picture of the title and a link _Open in hdtracker_. Tapping the notification itself opens the Pushover app – that is how Pushover works and cannot be changed from outside.
+- Left empty, the message goes to all devices of your Pushover account.
+- Otherwise enter one device name, or several separated by commas.
+- After saving, the names of your devices at Pushover are listed below the field. Tap one to add it, tap again to take it out.
+- Careful with typing: a name Pushover does not know means _to all devices_ there.
+
+**What the message looks like**
+
+- It carries the picture of the title and a link _Open in hdtracker_.
+- With a picture attached, the notification shows the picture where the icon of the application would be (seen on an Android phone). The switch _Attach the picture_ turns the picture off, then the icon is shown.
+- Tapping the notification itself opens the Pushover app. That is how Pushover works and cannot be changed from outside.
 
 ### ntfy
 
 Through [ntfy](https://ntfy.sh) – the public service ntfy.sh or an ntfy server of your own. The message carries the picture of the title, the icon of hdtracker and a link to the title.
 
-1. Install the ntfy app on your phone and subscribe to a **topic** there. Pick a long name nobody can guess (e.g. `hdtracker-k3v9x2mq7p`): on ntfy.sh a topic is open to everyone who knows its name – to read and to write.
+1. Install the ntfy app on your phone and subscribe to a **topic** there.
 2. In hdtracker: _Add a target → ntfy_, enter the same topic and save. **Server** stays `https://ntfy.sh` unless you run your own.
 3. Use _Test_.
 
-- **Access token** (optional): for a protected topic on your own server or with an ntfy account (`tk_…`). It is stored but never shown again.
-- **Attach the picture:** the picture is uploaded to the ntfy server, so it also arrives where your phone cannot reach hdtracker. According to ntfy, ntfy.sh deletes attachments after 3 hours and messages after 12 hours; what the app has already received stays in the app. On a server of your own, attachments have to be [switched on](https://docs.ntfy.sh/config/#attachments); if they are not, the message arrives without the picture.
-- **Icon address** (optional): ntfy only passes on the _address_ of the icon, the phone loads it by itself. Left empty, it is the icon of your hdtracker – fine if your phone can reach hdtracker. If it cannot (hdtracker only in your home network), enter an address that is public, e.g. `https://raw.githubusercontent.com/dvnkln/hdtracker/main/static/icons/icon-192.png`.
+> **Pick a long topic name nobody can guess**, e.g. `hdtracker-k3v9x2mq7p`. On ntfy.sh a topic is open to everyone who knows its name – to read and to write.
 
-Tapping the notification opens the title in hdtracker – which works wherever your phone can reach it.
+**Access token** (optional)
 
-Tried against real ntfy servers and ntfy.sh: message, picture, link and token arrive as described. How the notification _looks_ in the ntfy app (icon next to the picture) was not checked on a phone.
+- For a protected topic on your own server or with an ntfy account (`tk_…`).
+- It is stored but never shown again.
+
+**Attach the picture**
+
+- The picture is uploaded to the ntfy server, so it also arrives where your phone cannot reach hdtracker.
+- According to ntfy, ntfy.sh deletes attachments after 3 hours and messages after 12 hours. What the app has already received stays in the app.
+- On a server of your own, attachments have to be [switched on](https://docs.ntfy.sh/config/#attachments). If they are not, the message arrives without the picture.
+
+**Icon address** (optional)
+
+- ntfy only passes on the _address_ of the icon; the phone loads it by itself.
+- Left empty, it is the icon of your hdtracker – fine if your phone can reach hdtracker.
+- If it cannot (hdtracker only in your home network), enter an address that is public, e.g. `https://raw.githubusercontent.com/dvnkln/hdtracker/main/static/icons/icon-192.png`.
+
+**Good to know**
+
+- Tapping the notification opens the title in hdtracker – which works wherever your phone can reach it.
+- Tried against real ntfy servers and ntfy.sh: message, picture, link and token arrive as described.
+- **Not checked on a phone:** how the notification _looks_ in the ntfy app (icon next to the picture).
 
 ### Webhook
 
@@ -83,7 +124,11 @@ Templates, tried against the real services:
 }
 ```
 
-**Apprise** – for everything hdtracker has no target of its own for (Telegram, Discord, Matrix, e-mail, … – [the list](https://github.com/caronc/apprise/wiki)). hdtracker does not contain Apprise; you need the [Apprise API](https://github.com/caronc/apprise-api) running as a container of its own. Save your Apprise addresses there under a key (e.g. `hdtracker`), then – address: `http://apprise.example.com:8000/notify/hdtracker`, content:
+**Apprise** – for everything hdtracker has no target of its own for: Telegram, Discord, Matrix, e-mail and [many more](https://github.com/caronc/apprise/wiki).
+
+1. hdtracker does not contain Apprise. You need the [Apprise API](https://github.com/caronc/apprise-api) running as a container of its own.
+2. Save your Apprise addresses there under a key, e.g. `hdtracker`.
+3. In hdtracker – address: `http://apprise.example.com:8000/notify/hdtracker`, content:
 
 ```json
 {
@@ -93,15 +138,20 @@ Templates, tried against the real services:
 }
 ```
 
-`attach` makes Apprise fetch the picture from hdtracker and pass it on – for that the Apprise container has to reach hdtracker under the address in `ORIGIN`; leave the line out if it cannot. A message without a picture is sent just the same. If you would rather keep nothing in Apprise, use the address `…/notify` and add a line `"urls": "<your Apprise address>"` to the content.
+- `attach` makes Apprise fetch the picture from hdtracker and pass it on. For that the Apprise container has to reach hdtracker under the address in `ORIGIN`; leave the line out if it cannot.
+- A message without a picture is sent just the same.
+- If you would rather keep nothing in Apprise, use the address `…/notify` and add a line `"urls": "<your Apprise address>"` to the content.
 
 Other services work the same way: look up what their API expects and put the placeholders where title and text belong. Use _Test_ – it shows what the other side answered if it refuses.
 
 ## Who sees what
 
-In one line each – the full picture, with what each service states itself and links to it, is on [[Privacy and security]]:
+| Target | Who can read the content |
+| --- | --- |
+| This device | Only your server and your device. The push service of your browser's maker passes the message on but cannot read it |
+| Pushover | Pushover. hdtracker sends title, text, link and picture unencrypted to Pushover |
+| ntfy, public service ntfy.sh | ntfy.sh, and anyone who knows the name of your topic. According to ntfy, messages are also published to Google's notification service |
+| ntfy, a server of your own | That server |
+| Webhook | Whoever runs the address you entered receives what you put into the content |
 
-- **This device:** the content is encrypted for your device. The push service of your browser's maker passes it on but cannot read it.
-- **Pushover:** hdtracker sends title, text, link and picture unencrypted to Pushover; Pushover can read them.
-- **ntfy:** hdtracker sends title, text, link and picture unencrypted to the ntfy server you entered; that server can read them. On the public ntfy.sh, according to ntfy, messages are also published to Google's notification service, and anyone who knows the name of your topic can read it.
-- **Webhook:** whoever runs the address you entered receives what you put into the content.
+This is the short version. What exactly is sent, what each service states about it itself, and the links to their pages: [Privacy and security → Notifications](Privacy-and-security#notifications).

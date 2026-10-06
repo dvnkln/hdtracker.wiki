@@ -13,7 +13,9 @@ hdtracker itself speaks plain HTTP and expects a **reverse proxy** in front of i
 
 After several wrong passwords, hdtracker blocks the address they came from for a while. Behind a reverse proxy every request reaches hdtracker from the proxy, so all visitors look like one and the same address: a stranger guessing passwords would block you as well.
 
-The proxy passes the visitor's real address along (header `X-Forwarded-For` – Nginx Proxy Manager, Caddy and Traefik do this by default). Anybody could send such a header, though, so hdtracker only believes it once the proxy is confirmed. Someone who opens hdtracker directly, past the proxy, cannot pretend to be somebody else – port 3000 does not have to be closed for this.
+- The proxy passes the visitor's real address along (header `X-Forwarded-For` – Nginx Proxy Manager, Caddy and Traefik do this by default).
+- Anybody could send such a header, though, so hdtracker only believes it once the proxy is confirmed.
+- Someone who opens hdtracker directly, past the proxy, cannot pretend to be somebody else – port 3000 does not have to be closed for this.
 
 The **Connection** box shows how your request arrived and offers the way that works in your set-up:
 
@@ -92,8 +94,10 @@ hdtracker can be added to your home screen and then opens full screen with its o
 - **iPhone, iPad (Safari):** _Share_ → _Add to Home Screen_
 - **Computer (Chrome, Edge):** install icon in the address bar
 
+Browsers only install web apps from **HTTPS** addresses. On plain `http://` Safari still adds hdtracker to the home screen; Chrome only creates a bookmark.
+
 ### Push notifications
 
-Once hdtracker runs over HTTPS, it can send push messages straight to your devices when something from your library comes out. How to set that up – and the alternatives that work without HTTPS, Pushover and webhooks – is on its own page: [[Notifications]].
+Once hdtracker runs over HTTPS, it can send push messages straight to your devices when something from your library comes out.
 
-Browsers only install web apps from **HTTPS** addresses. On plain `http://` Safari still adds hdtracker to the home screen; Chrome only creates a bookmark.
+How to set that up – and the alternatives that work without HTTPS: Pushover, ntfy and webhooks – is on its own page: [[Notifications]].

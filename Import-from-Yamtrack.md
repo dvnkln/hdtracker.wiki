@@ -16,7 +16,13 @@ The other direction works as well: see [[Export]].
 
 ## After the import
 
-The Yamtrack export contains no release dates, posters or descriptions. hdtracker loads them in the background right after the import. The page shows how many titles are left; until then a title shows “…” instead of its year. You can keep using the app meanwhile, and loading continues even if the container restarts in between.
+The Yamtrack export contains no release dates, posters or descriptions. hdtracker loads them in the background right after the import.
+
+- The page shows how many titles are left. Until then a title shows “…” instead of its year.
+- You can keep using the app meanwhile.
+- Loading continues even if the container restarts in between.
+
+## How statuses are translated
 
 | Yamtrack | hdtracker |
 | --- | --- |
