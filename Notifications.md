@@ -1,14 +1,29 @@
 hdtracker can tell you when something from your library comes out: a new episode or season, a cinema or home release, a game release – exactly what shows up under _Recently released_ on the dashboard that day.
 
 - Everything is set under **Settings → Notifications**.
-- Notifications are off until you switch them on.
+- They are **off until you switch them on**.
 - Available from version 0.7.0.
 
 ## What and when
 
-- **Notify me:** _One by one_ sends a message per title, _Together_ one summary a day. _Off_ sends nothing, whatever targets you have.
-- **From:** the hour of the day from which the messages go out. Only the day of a release is known, not the time.
+Under **New releases** you choose how you want to be told:
+
+| Notify me | What you get | Tapping opens |
+| --- | --- | --- |
+| **Off** | nothing, whatever targets you have | – |
+| **One by one** | a message per title | that title |
+| **Together** | one summary a day | the dashboard |
+
+**From** is the hour of the day from which the messages of that day are sent. Only the day of a release is known, not the time. The hour follows the `TZ` setting in `.env`.
+
+Every choice is saved the moment you make it.
+
+Good to know:
+
 - A single title can be muted with the bell on its page.
+- Nothing is announced twice.
+- When you switch notifications on, only releases from that day on count.
+- If the server was off, releases of the last two days are caught up.
 
 ## Targets
 
@@ -35,6 +50,12 @@ Push messages straight from hdtracker, without any other service.
 - **Android, computer:** works in the browser and in the installed app. Installed as an app, the messages are shown as coming from hdtracker instead of from the browser.
 - **iPhone, iPad:** only in the installed app (iOS 16.4 or newer): add hdtracker to the home screen, open it from there and add the device. iOS always shows the app icon, not the picture of the title.
 - Add it on every device that should get messages. Tapping a message opens the title in hdtracker.
+
+If adding is not possible, the entry says why:
+
+- the page was not opened over HTTPS,
+- you declined notifications for this site once – allow them in the site settings of your browser and reload,
+- or the browser cannot receive push messages.
 
 ### Pushover
 
@@ -75,7 +96,8 @@ Through [ntfy](https://ntfy.sh) – the public service ntfy.sh or an ntfy server
 **Attach the picture**
 
 - The picture is uploaded to the ntfy server, so it also arrives where your phone cannot reach hdtracker.
-- According to ntfy, ntfy.sh deletes attachments after 3 hours and messages after 12 hours. What the app has already received stays in the app.
+- How long the server keeps the picture is described by ntfy: [Privacy policy](https://docs.ntfy.sh/privacy/).
+- From our own test on ntfy.sh: while it is there, the uploaded picture can be downloaded without logging in by anyone who has its address. The address is part of the message.
 - On a server of your own, attachments have to be [switched on](https://docs.ntfy.sh/config/#attachments). If they are not, the message arrives without the picture.
 
 **Icon address** (optional)
@@ -94,27 +116,41 @@ Through [ntfy](https://ntfy.sh) – the public service ntfy.sh or an ntfy server
 
 Sends every message as an HTTP `POST` to an address of your choice, with content you write yourself. That reaches Gotify, Home Assistant, Apprise and anything else that accepts such a request.
 
-- **Address:** where to send it (`http://` or `https://`).
-- **Content:** what is sent. These placeholders are filled in:
+**Address**
 
-  | Placeholder | Becomes |
-  | --- | --- |
-  | `{{title}}` | the title of the message (the name of the title, or “New today: 3 titles”) |
-  | `{{message}}` | the text, e.g. “S02E03” or the list of the day |
-  | `{{url}}` | the address of the title (or the dashboard) in your hdtracker |
-  | `{{image}}` | the address of the picture of the message; empty if there is none |
-  | `{{count}}` | how many titles the message is about |
-  | `{{test}}` | `true` for a test message, otherwise `false` |
+- Where to send it (`http://` or `https://`).
+- Redirects are not followed.
 
-  If the content is JSON, the values are escaped for you – a quote in a title cannot break it – and it is sent as `application/json`; anything else is sent as plain text.
+**Content** – what is sent. These placeholders are filled in:
 
-- **Header** (optional): one extra line such as `Authorization: Bearer …` for services that want a key. It is stored but never shown again.
+| Placeholder | Becomes |
+| --- | --- |
+| `{{title}}` | the title of the message (the name of the title, or “New today: 3 titles”) |
+| `{{message}}` | the text, e.g. “S02E03” or the list of the day |
+| `{{url}}` | the address of the title (or the dashboard) in your hdtracker |
+| `{{image}}` | the address of the picture of the message; empty if there is none |
+| `{{count}}` | how many titles the message is about |
+| `{{test}}` | `true` for a test message, otherwise `false` |
 
-`{{url}}` and `{{image}}` use the first `https://` address of `ORIGIN` (otherwise the first address). The picture can be loaded without a login, through an address that opens only this one picture.
+- If the content is JSON, the values are escaped for you – a quote in a title cannot break it – and it is sent as `application/json`.
+- Anything else is sent as plain text.
+- `{{url}}` and `{{image}}` use the first `https://` address of `ORIGIN` (otherwise the first address).
+- The picture can be loaded without a login, through an address that opens only this one picture.
 
-Templates, tried against the real services:
+**Header** (optional)
 
-**Gotify** – address: `https://gotify.example.com/message`, header: `X-Gotify-Key: <application token>`, content:
+- One extra line such as `Authorization: Bearer …` for services that want a key.
+- It is stored but never shown again.
+
+#### Templates
+
+Both were tried against the real services with hdtracker.
+
+**Gotify**
+
+- Address: `https://gotify.example.com/message`
+- Header: `X-Gotify-Key: <application token>`
+- Content:
 
 ```json
 {
@@ -142,16 +178,16 @@ Templates, tried against the real services:
 - A message without a picture is sent just the same.
 - If you would rather keep nothing in Apprise, use the address `…/notify` and add a line `"urls": "<your Apprise address>"` to the content.
 
-Other services work the same way: look up what their API expects and put the placeholders where title and text belong. Use _Test_ – it shows what the other side answered if it refuses.
+**Other services** work the same way: look up what their API expects and put the placeholders where title and text belong. Use _Test_ – it shows what the other side answered if it refuses.
 
 ## Who sees what
 
 | Target | Who can read the content |
 | --- | --- |
 | This device | Only your server and your device. The push service of your browser's maker passes the message on but cannot read it |
-| Pushover | Pushover. hdtracker sends title, text, link and picture unencrypted to Pushover |
-| ntfy, public service ntfy.sh | ntfy.sh, and anyone who knows the name of your topic. According to ntfy, messages are also published to Google's notification service |
-| ntfy, a server of your own | That server |
+| Pushover | Pushover. The HTTPS connection protects title, text, link and picture on the way, not from Pushover |
+| ntfy, public service ntfy.sh | ntfy.sh, and anyone who knows the name of your topic |
+| ntfy, a server of your own | That server – and anyone who can reach it and knows the topic, unless it is protected |
 | Webhook | Whoever runs the address you entered receives what you put into the content |
 
-This is the short version. What exactly is sent, what each service states about it itself, and the links to their pages: [Privacy and security → Notifications](Privacy-and-security#notifications).
+This is the short version. What exactly hdtracker sends and stores, and the links to the privacy information of each service: [Privacy and security → Notifications](Privacy-and-security#notifications).

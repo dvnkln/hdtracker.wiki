@@ -41,19 +41,26 @@ The API keys in your `.env` file are your own. They are only sent to the service
 
 ## Notifications
 
-Off by default. If you switch them on (Settings → Notifications), hdtracker tells you when something from your library is released. Where the messages go is up to you – see [[Notifications]]. If you do not switch them on, none of the services below is ever contacted.
+Off by default. If you switch them on (Settings → Notifications), hdtracker tells you when something from your library is released. Where the messages go is up to you – see [[Notifications]].
+
+- A message contains the name of the title and what is released (for example the episode), or the list of the day.
+- Nothing is sent while there is no target or notifications are off.
+- Removing a target ends it. If you never add a target, none of the services below is ever contacted.
 
 Who can read the content of a message depends on the target:
 
-| Target | Who can read the content |
-| --- | --- |
-| [Your own devices](#your-own-devices) | Only your server and your device |
-| [Pushover](#pushover) | Pushover |
-| [ntfy](#ntfy), public service ntfy.sh | ntfy.sh, and anyone who knows the name of your topic. According to ntfy, messages are also published to Google's notification service |
-| [ntfy](#ntfy), a server of your own | That server |
-| [Webhook](#webhook) | Whoever runs the address you entered |
+| Target | Where the message goes | Who can read the content |
+| --- | --- | --- |
+| [Your own devices](#your-own-devices) | The push service of your browser's maker | Only your server and your device |
+| [Pushover](#pushover) | `api.pushover.net` | Pushover |
+| [ntfy](#ntfy), public service ntfy.sh | `ntfy.sh` | ntfy.sh, and anyone who knows the name of your topic. According to [ntfy's privacy policy](https://docs.ntfy.sh/privacy/), messages “may be transmitted through Google's FCM infrastructure” |
+| [ntfy](#ntfy), a server of your own | The server you entered | That server – and anyone who can reach it and knows the topic, unless it is protected |
+| [Webhook](#webhook) | The address you entered | Whoever runs that address |
 
-> **How to read the sections below.** _What hdtracker sends_ is what the app does – you can check it in the source code. _What the service states_ are the service's own words, read on 6 October 2026. hdtracker cannot check them; the linked pages have the current wording.
+> **What this page covers**
+>
+> - What hdtracker sends and what it stores – you can check both in the source code.
+> - What a service does with a message afterwards (how long it keeps it, whom it passes it on to) is described by the service itself. Each section links to its privacy information.
 
 ### Your own devices
 
@@ -72,15 +79,16 @@ Push messages straight from the app, without any extra app or account.
 | Safari, installed apps on iPhone and iPad | Apple, `web.push.apple.com` |
 | Edge on Windows | Microsoft, `*.notify.windows.com` |
 
-hdtracker only accepts addresses at these services.
+hdtracker only accepts addresses at these services. The list is fixed in the app.
 
 **What the push service cannot see**
 
-- The content. It is encrypted with keys that only your browser has. The standard for this ([RFC 8291](https://www.rfc-editor.org/rfc/rfc8291.html)) is built so that the push service can pass a message on but can neither read nor change it.
+- The content. hdtracker encrypts it with keys that only your browser has. The standard for this ([RFC 8291](https://www.rfc-editor.org/rfc/rfc8291.html)) is built so that the push service can pass a message on but can neither read nor change it.
 
 **What the push service does learn**
 
 - That your server sent a message to that device, when, and how large it was.
+- That the message is to be delivered right away, and that it may be dropped if the device cannot be reached for a day.
 - The public key of your installation – the same for all your devices.
 - A contact address. For every installation this is the project page `https://github.com/dvnkln/hdtracker`, not the address of your server.
 
@@ -92,7 +100,7 @@ hdtracker only accepts addresses at these services.
 
 **Stored in hdtracker**
 
-- Your devices, with their address and keys, in the database.
+- Your devices, with their name, their address at the push service and the two keys that encrypt messages for them, in the database.
 - Removing a device in the settings, or switching notifications off in the browser, ends it. A device the push service no longer knows is removed automatically.
 
 ### Pushover
@@ -101,28 +109,19 @@ Address: `api.pushover.net`
 
 **What hdtracker sends**
 
-- Title, text and the link to your hdtracker
+- Title, text and a link to your hdtracker (the link contains the address of your hdtracker)
 - The picture, if _Attach the picture_ is on
-- Your application token and your user key
+- Your application token and your user key – also once when you save the target, to check them
 - The names of your devices, if you limited the target to some of them
 
-Nothing of it is encrypted beyond the HTTPS connection. **Pushover can read all of it.**
-
-**What Pushover states**
-
-- Messages are stored on its servers in plain text until your devices have fetched them.
-- What is not fetched is deleted after 21 days, pictures after 3 days.
-- For its iPhone and Android apps, Pushover encrypts a message with a key of the device before sending it through Apple's and Google's notification servers.
-
-Sources: [Are messages/notifications encrypted?](https://support.pushover.net/i46-are-messages-notifications-encrypted) · [Notification storage and delivery](https://support.pushover.net/i39-notification-storage-and-delivery)
-
-**Not used by hdtracker**
-
-- Pushover offers [end-to-end encryption](https://pushover.net/api#e2ee) with a key of your own. According to Pushover it covers title, text and link and hides them from Pushover's servers as well. hdtracker does not support it.
+Nothing of it is encrypted beyond the HTTPS connection: that protects it on the way, not from Pushover. **Pushover can read all of it.**
 
 **Stored in hdtracker**
 
-- Token and user key, in the database. They are never shown again in the app.
+- Token, user key, your choice of devices, the device names Pushover reported and whether the picture is attached, in the database.
+- Token and user key are never shown again in the app.
+
+What Pushover does with a message is described by Pushover: [Are messages/notifications encrypted?](https://support.pushover.net/i46-are-messages-notifications-encrypted) · [Notification storage and delivery](https://support.pushover.net/i39-notification-storage-and-delivery)
 
 ### ntfy
 
@@ -130,39 +129,23 @@ Address: `ntfy.sh`, or the server you entered
 
 **What hdtracker sends**
 
-- Title, text and the link to your hdtracker, to the topic you entered
+- Title and text, to the topic you entered
+- A link to your hdtracker and the address of the icon (both contain the address of your hdtracker, unless you entered another icon address)
 - The picture, if _Attach the picture_ is on
 - Your access token, if you entered one
 
-Nothing of it is encrypted beyond the connection – and the connection only if the server address starts with `https://`. **The server can read all of it.**
+Nothing of it is encrypted beyond the connection – and the connection only if the server address starts with `https://`. That protects it on the way, not from the server. **The server can read all of it.**
 
-The icon is not sent. The ntfy app loads it from the address in the message: your hdtracker, or the icon address you entered.
+The icon itself is not sent. The ntfy app loads it from the address in the message: your hdtracker, or the icon address you entered.
 
-**What ntfy states about the public service ntfy.sh**
-
-- Messages are kept on its servers for 12 hours, attachments for 3 hours.
-- All messages are also published to Google's Firebase Cloud Messaging, which delivers notifications to the Android app from the Play Store and to the iPhone app. In ntfy's words: “Message metadata and content may be transmitted through Google's FCM infrastructure”.
-- “Everyone can read and write to any topic.” Whoever knows or guesses the name of your topic can read your messages and send you some.
-
-Sources: [Privacy policy](https://docs.ntfy.sh/privacy/) · [Is Firebase used?](https://docs.ntfy.sh/faq/#is-firebase-used) · [Access control](https://docs.ntfy.sh/config/#access-control)
-
-**From our own test on ntfy.sh**
-
-- The uploaded picture could be downloaded without logging in by anyone who has its address. The address is part of the message.
-
-**With an ntfy server of your own**
-
-What is kept, who may use a topic and whether anything is passed on is then your configuration. According to the ntfy documentation:
-
-- Firebase is not used, unless you build your own Android app.
-- Topics are open to everyone who can reach the server, unless you set up access control.
-- If you set `upstream-base-url` for instant notifications on iPhones, your server sends ntfy.sh, for every message, the ID of the message and a checksum of the topic address – not the content.
-
-Sources: [Firebase](https://docs.ntfy.sh/config/#firebase-fcm) · [Access control](https://docs.ntfy.sh/config/#access-control) · [iOS instant notifications](https://docs.ntfy.sh/config/#ios-instant-notifications)
+> **A topic is not a password-protected inbox.** On ntfy.sh, and on a server of your own without access rules, whoever knows or guesses the name of your topic can read your messages and send you some (ntfy: [Access control](https://docs.ntfy.sh/config/#access-control)). Pick a long name nobody can guess.
 
 **Stored in hdtracker**
 
-- The access token, in the database. It is never shown again in the app.
+- Server, topic, icon address, the access token and whether the picture is attached, in the database.
+- The access token is never shown again in the app.
+
+What ntfy.sh does with a message is described by ntfy: [Privacy policy](https://docs.ntfy.sh/privacy/). With a server of your own it is your configuration: [ntfy documentation](https://docs.ntfy.sh/config/).
 
 ### Webhook
 
@@ -170,19 +153,17 @@ Address: the one you entered
 
 **What hdtracker sends**
 
-- Exactly the content you wrote, with the placeholders filled in
+- Exactly the content you wrote, with the placeholders filled in. `{{url}}` and `{{image}}` contain the address of your hdtracker.
 - The header, if you set one
 
-It goes to that address and nowhere else. Whether it is encrypted on the way depends on the address (`https://` or `http://`).
-
-**What happens to it there**
-
-- What the receiving service does with the message, and whether it passes it on, is up to that service.
-- Apprise, for example, forwards the message to every service you configured there. Each of them then receives it.
+It goes to that address and nowhere else; redirects are not followed. Whether it is encrypted on the way depends on the address (`https://` or `http://`).
 
 **Stored in hdtracker**
 
-- The header, in the database. It is never shown again in the app.
+- Address, content and header, in the database.
+- The header is never shown again in the app.
+
+What the receiving service does with the message, and whether it passes it on, is up to that service. Apprise, for example, forwards it to every service you configured there.
 
 ## What your browser loads
 
