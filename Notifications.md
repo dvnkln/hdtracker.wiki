@@ -42,7 +42,7 @@ Through [ntfy](https://ntfy.sh) – the public service ntfy.sh or an ntfy server
 3. Use _Test_.
 
 - **Access token** (optional): for a protected topic on your own server or with an ntfy account (`tk_…`). It is stored but never shown again.
-- **Attach the picture:** the picture is uploaded to the ntfy server, so it also arrives where your phone cannot reach hdtracker. ntfy.sh deletes attachments after 3 hours – the text stays. On a server of your own, attachments have to be [switched on](https://docs.ntfy.sh/config/#attachments); if they are not, the message arrives without the picture.
+- **Attach the picture:** the picture is uploaded to the ntfy server, so it also arrives where your phone cannot reach hdtracker. According to ntfy, ntfy.sh deletes attachments after 3 hours and messages after 12 hours; what the app has already received stays in the app. On a server of your own, attachments have to be [switched on](https://docs.ntfy.sh/config/#attachments); if they are not, the message arrives without the picture.
 - **Icon address** (optional): ntfy only passes on the _address_ of the icon, the phone loads it by itself. Left empty, it is the icon of your hdtracker – fine if your phone can reach hdtracker. If it cannot (hdtracker only in your home network), enter an address that is public, e.g. `https://raw.githubusercontent.com/dvnkln/hdtracker/main/static/icons/icon-192.png`.
 
 Tapping the notification opens the title in hdtracker – which works wherever your phone can reach it.
@@ -99,9 +99,9 @@ Other services work the same way: look up what their API expects and put the pla
 
 ## Who sees what
 
-- **This device:** the message travels encrypted through the push service of your browser's maker, which cannot read it.
-- **Pushover:** Pushover receives title, text, link and picture in readable form.
-- **ntfy:** the ntfy server (ntfy.sh, or yours) receives title, text, link and picture in readable form – and so does anyone who knows the topic, unless it is protected.
-- **Webhook:** whoever runs the address you entered receives what you put into the content.
+In one line each – the full picture, with what each service states itself and links to it, is on [[Privacy and security]]:
 
-Details: [[Privacy and security]].
+- **This device:** the content is encrypted for your device. The push service of your browser's maker passes it on but cannot read it.
+- **Pushover:** hdtracker sends title, text, link and picture unencrypted to Pushover; Pushover can read them.
+- **ntfy:** hdtracker sends title, text, link and picture unencrypted to the ntfy server you entered; that server can read them. On the public ntfy.sh, according to ntfy, messages are also published to Google's notification service, and anyone who knows the name of your topic can read it.
+- **Webhook:** whoever runs the address you entered receives what you put into the content.
