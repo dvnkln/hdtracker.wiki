@@ -6,7 +6,7 @@ What hdtracker sends where, what stays on your server, and how your data is stor
 - To show titles, posters and release dates, hdtracker asks public databases (TMDB, IGDB, AniList, Wikidata). They learn **which titles** are looked up – never who you are in hdtracker, what status you gave a title or what you have watched.
 - Your browser only ever talks to your own hdtracker. Posters and other images are fetched by the server and passed on.
 - Nothing else is contacted: no update check, no fonts or scripts from other servers.
-- Several people can share one installation. Each has a library of their own that nobody else sees – see [Several accounts](#several-accounts).
+- Several people can share one installation. Each has a library of their own that nobody else sees, apart from titles two people choose to track together – see [Several accounts](#several-accounts).
 - The one exception you can switch on yourself: [notifications](#notifications).
   - To your own devices they travel through the push service of your browser's maker, which cannot read them.
   - If you add Pushover, ntfy or a webhook as a target, that service receives them in readable form.
@@ -45,6 +45,7 @@ The API keys in your `.env` file are your own. They are only sent to the service
 Off by default. If you switch them on (Settings → Notifications), hdtracker tells you when something from your library is released. Where the messages go is up to you – see [[Notifications]].
 
 - A message contains the name of the title and what is released (for example the episode), or the list of the day.
+- Messages about [tracking together](Notifications#tracking-together) contain the name of the title and the display name of the other person. They are sent while their switches are on, also when messages about releases are off.
 - Nothing is sent while there is no target or notifications are off.
 - Removing a target ends it. If you never add a target, none of the services below is ever contacted.
 
@@ -183,6 +184,10 @@ hdtracker also tells the browser to refuse anything from elsewhere – images, s
 
 Links to other websites (TMDB, JustWatch, a streaming service, GitHub) are only opened when you click them, and without telling the other site where you came from.
 
+The same goes for **trailers** (from version 0.9.0): a trailer is a plain link to the video site (YouTube, for some anime Dailymotion). No player is embedded, so nothing is loaded from there before you tap the link.
+
+An app that is left open asks **your own server** now and then whether it was updated, to load the new version. That is not an update check with anybody else.
+
 ## What never leaves your server
 
 - Your username and password
@@ -210,10 +215,13 @@ From version 0.8.0 an admin can add accounts for others ([[Users]]). What they s
 | Who | Sees of you |
 | --- | --- |
 | **Other users** | Your display name (or your username while you have not set one) and your profile picture – nothing else |
+| **Somebody you invite to a title** | Also that you track this title, and your status of it |
+| **Those you track a title together with** | Also the status and the watched episodes of that title, which you share from then on – nothing about your other titles |
 | **Admins** | Also your username, your role, when you last logged in and **how many** titles you track – never which titles, your statuses or your watched episodes |
 
 - Admins can lock or delete an account and give it a new temporary password. They cannot read a password.
-- Deleting an account deletes its library, settings and notification targets.
+- Deleting an account deletes its library, settings and notification targets. Titles it tracked together with others stay with them.
+- Whoever stops tracking a title together takes a copy along; from then on the others no longer see what you do with it. See [Users → Tracking together](Users#tracking-together).
 - Whoever has access to the server itself (the database file, a backup) can read everything of everybody – the database is not encrypted, see below.
 - Towards the data sources nothing changes: they see one server, not who of you asked.
 
@@ -226,6 +234,7 @@ From version 0.8.0 an admin can add accounts for others ([[Users]]). What they s
 | **Database** | One SQLite file, `/data/hdtracker.db`, inside the Docker volume. It is **not encrypted** – anyone with access to the server or the volume can read your library. The same goes for [backups](Backups-and-restore) in `/data/backups` and for backup files you download. |
 | **Password** | Only as a salted hash (scrypt), never in plain text. If you forget it, it cannot be read out, only [reset](Reset-your-password). |
 | **Profile pictures** | Inside the database, as a small square picture. An uploaded photo is saved anew; nothing else of the original file (location, camera data) is kept. |
+| **Invitations and inbox** | Inside the database: open invitations (who invited whom to which title) until they are answered or withdrawn, and the entries of your inbox. Entries you have read are deleted after a week. From version 0.9.0. |
 | **Images** | Copies of posters and other images in `/data/images`. They contain nothing personal and can be deleted at any time. |
 | **Secrets** | `SECRET` and your API keys are in the `.env` file on your server. Keep that file private. |
 

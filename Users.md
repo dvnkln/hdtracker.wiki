@@ -1,6 +1,6 @@
 Several people can use one hdtracker, each with an account of their own. An admin creates the accounts – nobody can register themselves.
 
-Available from version 0.8.0.
+Available from version 0.8.0; [tracking together](#tracking-together) from 0.9.0.
 
 ## What everybody has for themselves
 
@@ -13,7 +13,7 @@ Available from version 0.8.0.
 | Notifications and their targets | Maintenance tasks and backups |
 | Import, export, emptying the library | |
 
-Nobody sees the library of somebody else – not even an admin.
+Nobody sees the library of somebody else – not even an admin. The one exception is a title you decide to [track together](#tracking-together) with somebody.
 
 ## Roles
 
@@ -66,6 +66,60 @@ An uploaded photo is cut to a small square and saved anew. Nothing else of the o
 
 Your picture at the top right opens the menu with the settings and logging out.
 
+## Tracking together
+
+Two or more people can keep **one** state of a title: its status and the watched episodes. Whoever ticks off an episode does so for all of them. Available from version 0.9.0.
+
+The symbol for it only appears once there is a second account that can log in.
+
+**Inviting**
+
+1. Open a title of your library – its page, or the window that changes its status.
+2. Tap the symbol next to the bell (a person with a plus).
+3. Choose whom to invite. The invitation stays open until it is answered; _Withdraw_ takes it back.
+
+To invite somebody to several titles at once, select them in the library first:
+
+| Device | Start selecting | Then |
+| --- | --- | --- |
+| Phone | Hold a poster | Tap further posters |
+| Computer | Right click or Ctrl+click a poster | Click further posters; Shift+click takes a range, Ctrl+A everything you see |
+
+A bar at the bottom says how many titles are selected and offers **Invite …**.
+
+**Answering**
+
+- An invitation waits in the **inbox** (the bell in the header) and on the page of the title. It shows who invites you and their status, and links to the trailer where one is known.
+- **Accept:** you take over the state of the person who invited you. The title is added to your library if it was not there.
+- **Decline:** nothing changes for you. The other person is told.
+
+> **Accepting replaces your own state.** If you already track the title, your status and watched episodes are replaced by those of the other person. The invitation warns you about that.
+
+**What is shared and what is not**
+
+| Shared by all who track along | Stays your own |
+| --- | --- |
+| Status | The bell of the title (muted or not) |
+| Watched episodes | When you added the title |
+| | Everything about your other titles |
+
+- Small profile pictures on the poster, on the dashboard and on the page of the title show who tracks along.
+- Everybody who tracks along can invite further people.
+
+**Stopping**
+
+| What you do | What happens |
+| --- | --- |
+| **Stop tracking together** (window behind the symbol) | You go on alone and keep status and watched episodes as a copy of your own |
+| Remove the title from your library, or empty the library | You leave without a copy |
+| Your account is deleted | The others keep the title and its state |
+
+- The others are told when somebody leaves.
+- Nobody can remove somebody else – everybody only leaves themselves.
+- Open invitations of whoever leaves expire.
+
+What you can be told about and where: [Notifications → Tracking together](Notifications#tracking-together).
+
 ## Webhook and ntfy
 
 These two notification targets make the **server** call an address somebody typed in – also one inside your home network. That is why they are reserved for admins at first.
@@ -78,4 +132,5 @@ These two notification targets make the **server** call an address somebody type
 
 - [[Backups|Backups and restore]] contain the accounts and libraries of everybody. Restoring one brings all of them back to that state.
 - [[Export]] and [[import|Import from Yamtrack]] only ever concern your own library.
-- A title two people track is stored once, but each has their own status and watched episodes.
+- A title two people track is stored once, but each has their own status and watched episodes – unless they [track it together](#tracking-together).
+- An export contains the titles you track together as well.

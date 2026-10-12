@@ -3,6 +3,7 @@ hdtracker can tell you when something from your library comes out: a new episode
 - Everything is set under **Settings → Notifications**.
 - They are **off until you switch them on**.
 - Available from version 0.7.0.
+- The [inbox](#inbox) inside the app collects the same releases for everybody, whether push messages are on or not (from version 0.9.0).
 
 ## What and when
 
@@ -20,10 +21,47 @@ Every choice is saved the moment you make it.
 
 Good to know:
 
-- A single title can be muted with the bell on its page.
+- A single title can be muted with the bell on its page or in the window that changes its status. Muted, it is left out of the push messages **and** the inbox.
 - Nothing is announced twice.
 - When you switch notifications on, only releases from that day on count.
 - If the server was off, releases of the last two days are caught up.
+
+## Tracking together
+
+If you [track titles together](Users#tracking-together) with others, hdtracker can send a push message about that too. The card _Tracking together_ has a switch for each kind – it is only shown while there is somebody to share with.
+
+| Switch | You get a message when | Tapping opens |
+| --- | --- | --- |
+| **Somebody invites me** | somebody invites you to a title | the inbox |
+| **My invitation was answered** | your invitation is accepted or declined | the title |
+| **Somebody no longer tracks along** | somebody stops tracking a title with you | the title |
+
+- All three are on by default and are sent **at once**, independent of _Notify me_ and the hour set above.
+- They go to the same [targets](#targets). Without a target that is switched on, nothing is sent.
+- Several titles at once (an invitation to ten titles) are one message.
+- The message names the title and the display name of the person.
+
+## Inbox
+
+The bell in the header opens the inbox. It works without any setup and without targets.
+
+| Section | What is in it |
+| --- | --- |
+| **Invitations for you** | Open invitations, with _Accept_ and _Decline_ |
+| **News** | Releases of titles you track, and what others did with titles you track together (accepted, declined, left) |
+| **Waiting for an answer** | Your own open invitations, with _Withdraw_ |
+
+The number on the bell counts what is unread plus the invitations you have not answered.
+
+| What | Counts as read when | Stays how long |
+| --- | --- | --- |
+| Releases | you open the inbox **or** the dashboard | a week after reading |
+| Answers and leaving | you open the inbox | a week after reading |
+| Invitations | – | until answered or withdrawn |
+
+- What you have not read stays until you have.
+- New episodes of one title are one line.
+- The releases are the same ones the dashboard lists as recently released; the task _Announce new releases_ (Settings → Maintenance) writes them every hour.
 
 ## Targets
 

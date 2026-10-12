@@ -9,8 +9,8 @@ New here? Start with **[[Installation]]**.
 | 🐳 **[[Installation]]** | Docker Compose, the `.env` file and where to get the API keys |
 | 🔐 **[[HTTPS and installing as an app]]** | Reverse proxy, the `ORIGIN` setting, adding hdtracker to your home screen |
 | ⬆️ **[[Updating]]** | Getting a new version |
-| 🔔 **[[Notifications]]** | Messages about new releases: on your devices, via Pushover, ntfy or a webhook |
-| 👥 **[[Users]]** | Several accounts on one installation: adding people, roles, profile |
+| 🔔 **[[Notifications]]** | Messages about new releases: the inbox, on your devices, via Pushover, ntfy or a webhook |
+| 👥 **[[Users]]** | Several accounts on one installation: adding people, roles, profile, tracking together |
 | 💾 **[[Backups and restore]]** | Scheduled backups, backing up the volume, restoring |
 | 📥 **[[Import from Yamtrack]]** | Taking over an existing library |
 | 📤 **[[Export]]** | Your library as a file, compatible with Yamtrack |
