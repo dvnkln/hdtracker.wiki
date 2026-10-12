@@ -1,4 +1,4 @@
-Under **Settings → Data → Export** you can download your whole library as one CSV file – as a backup you can read, or to move to another tool.
+Under **Settings → Data → Export** you can download your whole library as one CSV file – your own; other accounts on the same installation are not part of it – as a backup you can read, or to move to another tool.
 
 The file has the format of [Yamtrack](https://github.com/FuzzyGrim/Yamtrack)'s own export. It can be imported into Yamtrack (_Settings → Import → Yamtrack CSV_) and into hdtracker again (see [[Import from Yamtrack]]).
 
@@ -26,4 +26,4 @@ Every title also carries its name, the address of its poster, when you added it 
 - The export only reads your own database. Nothing is asked from TMDB, IGDB, AniList or anyone else.
 - A season counts as _Completed_ when every aired episode is ticked; otherwise it gets the status of the series.
 - After importing into Yamtrack, a few values look different because Yamtrack works them out itself: the date a title was added becomes the day of the import, and the progress of a movie or season is recalculated. All titles, statuses and watched episodes arrive as exported.
-- For a complete, restorable copy of hdtracker itself (including your account and settings) use a [[backup|Backups and restore]] – the export is about your library only.
+- For a complete, restorable copy of hdtracker itself (including all accounts and settings) use a [[backup|Backups and restore]] – the export is about your library only.

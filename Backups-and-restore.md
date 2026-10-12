@@ -1,4 +1,4 @@
-All data is in one SQLite database inside the volume (`/data/hdtracker.db`).
+All data is in one SQLite database inside the volume (`/data/hdtracker.db`) – with [[several accounts|Users]], the accounts and libraries of everybody. A backup is always the whole installation; restoring one brings all accounts back to that state.
 
 The folder `/data/images` only holds copies of posters and other images. It does not need to be backed up – missing images are simply loaded again.
 

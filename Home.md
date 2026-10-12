@@ -10,6 +10,7 @@ New here? Start with **[[Installation]]**.
 | 🔐 **[[HTTPS and installing as an app]]** | Reverse proxy, the `ORIGIN` setting, adding hdtracker to your home screen |
 | ⬆️ **[[Updating]]** | Getting a new version |
 | 🔔 **[[Notifications]]** | Messages about new releases: on your devices, via Pushover, ntfy or a webhook |
+| 👥 **[[Users]]** | Several accounts on one installation: adding people, roles, profile |
 | 💾 **[[Backups and restore]]** | Scheduled backups, backing up the volume, restoring |
 | 📥 **[[Import from Yamtrack]]** | Taking over an existing library |
 | 📤 **[[Export]]** | Your library as a file, compatible with Yamtrack |

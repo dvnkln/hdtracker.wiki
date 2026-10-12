@@ -6,6 +6,7 @@ What hdtracker sends where, what stays on your server, and how your data is stor
 - To show titles, posters and release dates, hdtracker asks public databases (TMDB, IGDB, AniList, Wikidata). They learn **which titles** are looked up – never who you are in hdtracker, what status you gave a title or what you have watched.
 - Your browser only ever talks to your own hdtracker. Posters and other images are fetched by the server and passed on.
 - Nothing else is contacted: no update check, no fonts or scripts from other servers.
+- Several people can share one installation. Each has a library of their own that nobody else sees – see [Several accounts](#several-accounts).
 - The one exception you can switch on yourself: [notifications](#notifications).
   - To your own devices they travel through the push service of your browser's maker, which cannot read them.
   - If you add Pushover, ntfy or a webhook as a target, that service receives them in readable form.
@@ -202,6 +203,20 @@ To be clear about the limits: the databases see your server's IP address and wha
 
 If that matters to you, you can switch off the nightly refresh; release dates on the dashboard are then only updated when you run the task yourself.
 
+## Several accounts
+
+From version 0.8.0 an admin can add accounts for others ([[Users]]). What they see of each other:
+
+| Who | Sees of you |
+| --- | --- |
+| **Other users** | Your display name (or your username while you have not set one) and your profile picture – nothing else |
+| **Admins** | Also your username, your role, when you last logged in and **how many** titles you track – never which titles, your statuses or your watched episodes |
+
+- Admins can lock or delete an account and give it a new temporary password. They cannot read a password.
+- Deleting an account deletes its library, settings and notification targets.
+- Whoever has access to the server itself (the database file, a backup) can read everything of everybody – the database is not encrypted, see below.
+- Towards the data sources nothing changes: they see one server, not who of you asked.
+
 ## How your data is stored
 
 **On your server**
@@ -210,6 +225,7 @@ If that matters to you, you can switch off the nightly refresh; release dates on
 | --- | --- |
 | **Database** | One SQLite file, `/data/hdtracker.db`, inside the Docker volume. It is **not encrypted** – anyone with access to the server or the volume can read your library. The same goes for [backups](Backups-and-restore) in `/data/backups` and for backup files you download. |
 | **Password** | Only as a salted hash (scrypt), never in plain text. If you forget it, it cannot be read out, only [reset](Reset-your-password). |
+| **Profile pictures** | Inside the database, as a small square picture. An uploaded photo is saved anew; nothing else of the original file (location, camera data) is kept. |
 | **Images** | Copies of posters and other images in `/data/images`. They contain nothing personal and can be deleted at any time. |
 | **Secrets** | `SECRET` and your API keys are in the `.env` file on your server. Keep that file private. |
 
@@ -219,6 +235,7 @@ If that matters to you, you can switch off the nightly refresh; release dates on
 | --- | --- |
 | **Login cookie** | A random token, valid for 30 days and renewed while you use the app. Scripts cannot read it. |
 | **Theme cookie** | The name of the theme last used on this device, so the login page can show it. |
+| **Language cookie** | The interface language last used on this device (`de` or `en`), for the same reason. From version 0.8.0. |
 | **Last search area** | Which area you searched in last. |
 | **App files** | When installed as an app: a copy of the app's own files (not your data), to start faster. |
 
@@ -226,6 +243,8 @@ If that matters to you, you can switch off the nightly refresh; release dates on
 
 - **Stolen database:** the database only keeps a fingerprint of the login token, so a stolen database or backup does not let anyone log in as you.
 - **Other devices:** _Log out other devices_ (Settings → Account) ends all other logins.
+- **Temporary passwords:** a password set by an admin or by the reset command has to be replaced right after logging in.
+- **Calls into your network:** webhook and ntfy targets make the server call an address of the user's choice. Only admins may add them, unless an admin allows it for everybody.
 - **Wrong passwords:** after 5 wrong passwords, logins from that address are blocked for a minute, after the next 5 for five minutes, then for 15 minutes each time.
 - **Behind a reverse proxy:** confirm the proxy under Settings → Server so hdtracker can tell visitors apart – see [[HTTPS and installing as an app]]. A key created for that is stored in the database and only shown to the admin.
 - **Forms** are only accepted from the address(es) you set as `ORIGIN`, so another website cannot change your library behind your back.

@@ -68,7 +68,7 @@ Prefer passing the values with `environment:` instead of `env_file`? That works 
 docker compose up -d
 ```
 
-Open the `ORIGIN` address. On the first start you create your account.
+Open the `ORIGIN` address. On the first start you create your account. It is the admin of the installation and can add accounts for others later – see [[Users]].
 
 Everything else (interface language, content language, region, …) is set inside the app under **Settings**.
 
