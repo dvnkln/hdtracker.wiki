@@ -103,7 +103,8 @@ A bar at the bottom says how many titles are selected and offers **Invite …**.
 | Watched episodes | When you added the title |
 | | Everything about your other titles |
 
-- Small profile pictures on the poster, on the dashboard and on the page of the title show who tracks along.
+- Small profile pictures in the corner of the poster, on the dashboard and on the page of the title show who tracks along.
+- Too loud? Under **Settings → General → Titles tracked together** you can have a small symbol on posters and in lists instead. The page of a title keeps the pictures.
 - Everybody who tracks along can invite further people.
 
 **Stopping**

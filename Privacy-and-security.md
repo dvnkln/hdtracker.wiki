@@ -99,6 +99,7 @@ hdtracker only accepts addresses at these services. The list is fixed in the app
 - The large picture of a notification (the poster of the title, or several posters side by side) is loaded by your device from **your** hdtracker, not from the push service.
 - A notification appears without the app being open. Such a picture therefore has an address with a signature, which opens exactly this one picture without a login.
 - Addresses of combined pictures stop working after a week.
+- A message about tracking together shows the profile photo of the other person, if they uploaded one. It is loaded the same way: from your hdtracker, through a signed address that opens this one photo for a week.
 
 **Stored in hdtracker**
 

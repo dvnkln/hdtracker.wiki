@@ -38,6 +38,7 @@ If you [track titles together](Users#tracking-together) with others, hdtracker c
 
 - All three are on by default and are sent **at once**, independent of _Notify me_ and the hour set above.
 - They go to the same [targets](#targets). Without a target that is switched on, nothing is sent.
+- On your own devices the small picture is the profile photo of the person, if they uploaded one, otherwise two figures in the colours of the logo.
 - Several titles at once (an invitation to ten titles) are one message.
 - The message names the title and the display name of the person.
 
@@ -48,8 +49,12 @@ The bell in the header opens the inbox. It works without any setup and without t
 | Section | What is in it |
 | --- | --- |
 | **Invitations for you** | Open invitations, with _Accept_ and _Decline_ |
-| **News** | Releases of titles you track, and what others did with titles you track together (accepted, declined, left) |
 | **Waiting for an answer** | Your own open invitations, with _Withdraw_ |
+| **News** | Releases of titles you track, and what others did with titles you track together (accepted, declined, left) |
+
+- What waits for a decision comes first.
+- _Waiting for an answer_ and _News_ show their first three entries; the rest unfolds. News you have not read yet are never folded away.
+- The bin next to _News_ deletes the news you have read, before the week is over. Opening the inbox reads everything, so it empties the list. Invitations stay.
 
 The number on the bell counts what is unread plus the invitations you have not answered.
 
