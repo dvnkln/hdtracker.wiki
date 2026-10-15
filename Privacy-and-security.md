@@ -218,9 +218,11 @@ From version 0.8.0 an admin can add accounts for others ([[Users]]). What they s
 | **Other users** | Your display name (or your username while you have not set one) and your profile picture – nothing else |
 | **Somebody you invite to a title** | Also that you track this title, and your status of it |
 | **Those you track a title together with** | Also the status and the watched episodes of that title, which you share from then on – nothing about your other titles |
-| **Admins** | Also your username, your role, when you last logged in and **how many** titles you track – never which titles, your statuses or your watched episodes |
+| **Admins** | In the app: also your username, your role, when you last logged in and **how many** titles you track – not which titles, your statuses or your watched episodes. Through a backup: everything (see below) |
 
 - Admins can lock or delete an account and give it a new temporary password. They cannot read a password.
+- **Admins can download backups**, and a backup holds the whole database: every library and the notification targets of everybody, with their keys. The app does not show an admin your titles, but it cannot stop them from opening a backup. Only make people admin you would trust with that.
+- An admin could also give your account a new password and log in as you. You would notice: your own password stops working, and you are logged out everywhere.
 - Deleting an account deletes its library, settings and notification targets. Titles it tracked together with others stay with them.
 - Whoever stops tracking a title together takes a copy along; from then on the others no longer see what you do with it. See [Users → Tracking together](Users#tracking-together).
 - Whoever has access to the server itself (the database file, a backup) can read everything of everybody – the database is not encrypted, see below.

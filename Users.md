@@ -13,7 +13,9 @@ Available from version 0.8.0; [tracking together](#tracking-together) from 0.9.0
 | Notifications and their targets | Maintenance tasks and backups |
 | Import, export, emptying the library | |
 
-Nobody sees the library of somebody else – not even an admin. The one exception is a title you decide to [track together](#tracking-together) with somebody.
+In the app, nobody sees the library of somebody else – admins included. The one exception is a title you decide to [track together](#tracking-together) with somebody.
+
+> **Admins can read everything through a backup.** A backup admins download under Settings → Maintenance contains the whole database: every library, and the notification targets of everybody (Pushover keys, webhook headers). Only make people admin you would trust with that. See [Privacy and security → Several accounts](Privacy-and-security#several-accounts).
 
 ## Roles
 
