@@ -100,6 +100,7 @@ hdtracker only accepts addresses at these services. The list is fixed in the app
 - A notification appears without the app being open. Such a picture therefore has an address with a signature, which opens exactly this one picture without a login.
 - Addresses of combined pictures stop working after a week.
 - A message about tracking together shows the profile photo of the other person, if they uploaded one. It is loaded the same way: from your hdtracker, through a signed address that opens this one photo for a week.
+- Away from home your device often cannot reach your hdtracker. That is why a notification first shows with the pictures your device already has: the app's own symbols, and profile photos the app has already shown you. What only your hdtracker has (a newer photo, the large picture) is fetched afterwards and replaces the notification quietly – or is left out if your hdtracker cannot be reached. From version 0.10.5.
 
 **Stored in hdtracker**
 
@@ -250,6 +251,7 @@ From version 0.8.0 an admin can add accounts for others ([[Users]]). What they s
 | **Language cookie** | The interface language last used on this device (`de` or `en`), for the same reason. From version 0.8.0. |
 | **Last search area** | Which area you searched in last. |
 | **App files** | When installed as an app: a copy of the app's own files (not your data), to start faster. |
+| **Profile photos** | Over https (as an installed app or in a browser tab): the profile photos of other users the app has shown you, only the current one per person, so notifications from them show the photo away from home too. Deleted when you log out. If your login ends some other way (it expires, an admin locks the account, you log out other devices), they are deleted the next time hdtracker is opened on that device. From version 0.10.5. |
 
 **Protection of your login**
 
