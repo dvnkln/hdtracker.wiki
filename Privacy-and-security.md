@@ -186,6 +186,8 @@ hdtracker also tells the browser to refuse anything from elsewhere – images, s
 
 Links to other websites (TMDB, JustWatch, a streaming service, GitHub) are only opened when you click them, and without telling the other site where you came from.
 
+The same goes for **game stores** (from version 0.11.0): the store logos on a game's page are plain links. The logos are part of hdtracker itself, so nothing is loaded from the stores before you tap one.
+
 The same goes for **trailers** (from version 0.9.0): a trailer is a plain link to the video site (YouTube, for some anime Dailymotion). No player is embedded, so nothing is loaded from there before you tap the link.
 
 An app that is left open asks **your own server** now and then whether it was updated, to load the new version. That is not an update check with anybody else.
