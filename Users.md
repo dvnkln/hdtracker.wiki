@@ -108,6 +108,8 @@ A bar at the bottom says how many titles are selected and offers **Invite …**.
 - Small profile pictures in the corner of the poster, on the dashboard and on the page of the title show who tracks along.
 - Too loud? Under **Settings → General → Titles tracked together** you can have a small symbol on posters and in lists instead. The page of a title keeps the pictures.
 - Everybody who tracks along can invite further people.
+- A [new season](Notifications#new-seasons) of an anime you track together comes along for all of you, shared like the season before.
+- The other seasons that come along when you add an anime season are yours alone – invite the others to them if you want to share those too.
 
 **Stopping**
 

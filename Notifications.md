@@ -4,6 +4,7 @@ hdtracker can tell you when something from your library comes out: a new episode
 - They are **off until you switch them on**.
 - Available from version 0.7.0.
 - The [inbox](#inbox) inside the app collects the same releases for everybody, whether push messages are on or not (from version 0.9.0).
+- When a series or anime you track gets a [new season](#new-seasons), you are told as well.
 
 ## What and when
 
@@ -25,6 +26,21 @@ Good to know:
 - Nothing is announced twice.
 - When you switch notifications on, only releases from that day on count.
 - If the server was off, releases of the last two days are caught up.
+
+## New seasons
+
+When a new season of a series or anime in your library becomes known, hdtracker tells you – before its first episode is out.
+
+- **Where:** in the [inbox](#inbox), and as a push message if _Notify me_ is on – at the same hour and in the same form (one by one or together) as releases. There is no extra switch.
+- **What it says:** for example _Season 4 announced · from Apr 1, 2027_; without a date yet just _Season 4 announced_.
+- **When:** the titles of your library are refreshed every night; a new season shows up the morning after it became known at TMDB or AniList.
+- **Anime:** at AniList every season is a title of its own. A new season of an anime you track comes into your library by itself, as **Planned**, and is told about as _New season announced_.
+- **Its episodes** are then announced like any release, on the day they come out.
+
+Not told about:
+
+- titles you **dropped** or **muted** (a muted anime still gets its new season added, quietly),
+- seasons that were known before – only what is new since the last refresh counts, so nothing is announced again after an update, and a season you removed does not come back.
 
 ## Tracking together
 
@@ -50,7 +66,7 @@ The bell in the header opens the inbox. It works without any setup and without t
 | --- | --- |
 | **Invitations for you** | Open invitations, with _Accept_ and _Decline_ |
 | **Waiting for an answer** | Your own open invitations, with _Withdraw_ |
-| **News** | Releases of titles you track, and what others did with titles you track together (accepted, declined, left) |
+| **News** | Releases and [new seasons](#new-seasons) of titles you track, and what others did with titles you track together (accepted, declined, left) |
 
 - What waits for a decision comes first.
 - _Waiting for an answer_ and _News_ show their first three entries; the rest unfolds. News you have not read yet are never folded away.
@@ -61,6 +77,7 @@ The number on the bell counts what is unread plus the invitations you have not a
 | What | Counts as read when | Stays how long |
 | --- | --- | --- |
 | Releases | you open the inbox **or** the dashboard | a week after reading |
+| New seasons | you open the inbox | a week after reading |
 | Answers and leaving | you open the inbox | a week after reading |
 | Invitations | – | until answered or withdrawn |
 
