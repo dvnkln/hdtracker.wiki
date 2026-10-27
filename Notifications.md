@@ -23,6 +23,7 @@ Every choice is saved the moment you make it.
 Good to know:
 
 - A single title can be muted with the bell on its page or in the window that changes its status. Muted, it is left out of the push messages **and** the inbox.
+- For an anime series, the bell in the window of the series (tap its stacked poster in the library) mutes or unmutes **all its seasons** at once; a new season keeps their bell. Movies and OVAs have their own.
 - Nothing is announced twice.
 - When you switch notifications on, only releases from that day on count.
 - If the server was off, releases of the last two days are caught up.
@@ -39,7 +40,7 @@ When a new season of a series or anime in your library becomes known, hdtracker 
 
 Not told about:
 
-- titles you **dropped** or **muted** (a muted anime still gets its new season added, quietly),
+- titles you **dropped** or **muted** (a muted anime still gets its new season added – muted as well),
 - seasons that were known before – only what is new since the last refresh counts, so nothing is announced again after an update, and a season you removed does not come back.
 
 ## Tracking together

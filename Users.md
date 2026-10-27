@@ -108,6 +108,9 @@ A bar at the bottom says how many titles are selected and offers **Invite …**.
 - Small profile pictures in the corner of the poster, on the dashboard and on the page of the title show who tracks along.
 - Too loud? Under **Settings → General → Titles tracked together** you can have a small symbol on posters and in lists instead. The page of a title keeps the pictures.
 - Everybody who tracks along can invite further people.
+- **Anime series:** in the window of a series in your library (tap its stacked poster), the symbol for tracking together invites to **all its seasons** at once. Movies and OVAs are invited to one by one, from their own status window.
+- Sharing only some seasons with somebody? The window of the series says so – inviting adds the rest. The profile pictures on the poster show only who shares all its seasons.
+- An invitation to the seasons of a series is **one card** in the inbox – _Accept_ and _Decline_ answer all of them, and the person who invited gets one message.
 - A [new season](Notifications#new-seasons) of an anime you track together comes along for all of you, shared like the season before.
 - The other seasons that come along when you add an anime season are yours alone – invite the others to them if you want to share those too.
 
