@@ -47,7 +47,7 @@ The list under **Settings → Users** shows for every account: name, role, the *
 | Action | What happens |
 | --- | --- |
 | **Admin** (switch) | Gives or takes the admin rights. Saved at once. |
-| **Locked** (switch) | Logging in is no longer possible and the account is logged out everywhere. Library and settings are kept; switching it off again brings everything back. |
+| **Locked** (switch) | Logging in is no longer possible, the account is logged out everywhere and gets no notifications. Library and settings are kept; switching it off again brings everything back. |
 | **Reset password** | A new temporary password, shown once. The account is logged out everywhere and has to choose a new password after logging in. |
 | **Delete account** | Removes the account with its library, settings and notification targets. Asks for the username as confirmation and cannot be undone. |
 
