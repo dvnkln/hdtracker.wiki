@@ -262,6 +262,9 @@ From version 0.8.0 an admin can add accounts for others ([[Users]]). What they s
 - **Temporary passwords:** a password set by an admin or by the reset command has to be replaced right after logging in.
 - **Calls into your network:** webhook and ntfy targets make the server call an address of the user's choice. Only admins may add them, unless an admin allows it for everybody.
 - **Wrong passwords:** after 5 wrong passwords, logins from that address are blocked for a minute, after the next 5 for five minutes, then for 15 minutes each time.
+- **Many attempts at once:** attempts sent at the same moment count as soon as they start, so they cannot slip past the block.
+- **The count goes on:** logging in with the right password in between does not reset it – it is forgotten a day after the last wrong password.
+- **IPv6:** the block covers the whole /64 network of the address – one internet connection usually gets such a network and could otherwise pick a new address for every attempt.
 - **Behind a reverse proxy:** confirm the proxy under Settings → Server so hdtracker can tell visitors apart – see [[HTTPS and installing as an app]]. A key created for that is stored in the database and only shown to the admin.
 - **Forms** are only accepted from the address(es) you set as `ORIGIN`, so another website cannot change your library behind your back.
 
@@ -272,6 +275,7 @@ Every wrong password and every block is written to the container log with the ad
 ```text
 Login failed: wrong password from 203.0.113.7
 Login blocked: 203.0.113.7 for 5 min after 5 wrong passwords
+Login blocked: 2001:db8:1:2::/64 for 1 min after 5 wrong passwords
 ```
 
 Tools like fail2ban can read these lines; `docker logs hdtracker` shows them.
